@@ -1,0 +1,6 @@
+{
+  "status": "passed",
+  "scope": "Actual API restart, same immutable durable run and verified completion",
+  "run_id": "099f4838-67cc-4999-bfd1-02824c82d57e",
+  "ui_restart_required": false
+}

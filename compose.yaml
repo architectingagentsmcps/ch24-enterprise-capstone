@@ -1,0 +1,175 @@
+name: ccna-ch24
+# Keep this project identity stable across folder renames to reuse existing data.
+
+x-python: &python
+  image: ccna-ch24-python:0.1.0
+  pull_policy: never
+  init: true
+  read_only: true
+  tmpfs:
+    - /tmp
+  security_opt:
+    - no-new-privileges:true
+  cap_drop:
+    - ALL
+  environment: &environment
+    PGHOST: postgres
+    PGDATABASE: ccna
+    PGUSER: ccna
+    PGPASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    PROPOSAL_MODE: ${PROPOSAL_MODE:-deterministic}
+
+services:
+  postgres:
+    image: postgres:16.10-alpine
+    environment:
+      POSTGRES_DB: ccna
+      POSTGRES_USER: ccna
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in .env}
+    volumes:
+      - ccna-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ccna -d ccna"]
+      interval: 3s
+      timeout: 3s
+      retries: 20
+
+  seed:
+    <<: *python
+    build: .
+    command: ["python", "-m", "pilot.store"]
+    environment:
+      <<: *environment
+      LEARNER_BLUE_TOKEN: ${LEARNER_BLUE_TOKEN:?Set a distinct issued capability}
+      PEER_BLUE_TOKEN: ${PEER_BLUE_TOKEN:?Set a distinct issued capability}
+      LEARNER_GREEN_TOKEN: ${LEARNER_GREEN_TOKEN:?Set a distinct issued capability}
+      INSTRUCTOR_BLUE_TOKEN: ${INSTRUCTOR_BLUE_TOKEN:?Set a distinct issued capability}
+      SERVICE_BLUE_TOKEN: ${SERVICE_BLUE_TOKEN:?Set a distinct issued capability}
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  course-mcp:
+    <<: *python
+    command: ["python", "-m", "pilot.traced_mcp"]
+    depends_on:
+      seed:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost',8002),timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 15
+
+  temporal:
+    image: temporalio/auto-setup:1.26.2
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: ccna
+      POSTGRES_PWD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD}
+      POSTGRES_SEEDS: postgres
+    depends_on:
+      postgres:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "tctl", "--address", "temporal:7233", "cluster", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+      start_period: 20s
+
+  temporal-ui:
+    image: temporalio/ui:2.34.0
+    environment:
+      TEMPORAL_ADDRESS: temporal:7233
+      TEMPORAL_CORS_ORIGINS: http://127.0.0.1:8403
+    depends_on:
+      temporal:
+        condition: service_healthy
+    ports:
+      - "127.0.0.1:${TEMPORAL_UI_PORT:-8403}:8080"
+
+  workflow-worker:
+    <<: *python
+    command: ["python", "-m", "pilot.recovery_worker"]
+    environment:
+      <<: *environment
+      TEMPORAL_ADDRESS: temporal:7233
+    depends_on:
+      temporal:
+        condition: service_healthy
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8007',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  evaluation-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.evaluation_agent:app", "--host", "0.0.0.0", "--port", "8008"]
+    depends_on:
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8008/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 20
+
+  study-agent:
+    <<: *python
+    command: ["uvicorn", "pilot.study_agent:app", "--host", "0.0.0.0", "--port", "8001"]
+    environment:
+      <<: *environment
+      MCP_URL: http://course-mcp:8002/mcp
+      AZURE_OPENAI_ENDPOINT: ${AZURE_OPENAI_ENDPOINT:-}
+      AZURE_OPENAI_DEPLOYMENT: ${AZURE_OPENAI_DEPLOYMENT:-}
+      AZURE_OPENAI_API_KEY: ${AZURE_OPENAI_API_KEY:-}
+      AZURE_OPENAI_API_VERSION: ${AZURE_OPENAI_API_VERSION:-2024-10-21}
+    depends_on:
+      course-mcp:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8001/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  api:
+    <<: *python
+    depends_on:
+      evaluation-agent:
+        condition: service_healthy
+      workflow-worker:
+        condition: service_healthy
+      study-agent:
+        condition: service_healthy
+    environment:
+      <<: *environment
+      AGENT_URL: http://study-agent:8001
+      TEMPORAL_ADDRESS: temporal:7233
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/health',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 15
+
+  ui:
+    build: ./frontend
+    ports:
+      - "127.0.0.1:${UI_PORT:-8303}:8080"
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  ccna-data:
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${PILOT_SUBNET:-10.253.94.0/24}

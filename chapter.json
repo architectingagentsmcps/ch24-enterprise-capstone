@@ -1,0 +1,104 @@
+{
+  "number": 24,
+  "slug": "enterprise-capstone",
+  "title": "Compose the Boundaries",
+  "goal": "Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision.",
+  "port": 8303,
+  "knowledge": {
+    "about": "Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision. Original partial v1.1 author-draft curriculum. A local functional capstone is not a certified release.",
+    "concept": "Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision. Change one input and retain the denied or failed outcome.",
+    "architecture": "Issued principal -> action/tenant/owner boundary -> scoped Temporal jobs and practice -> action-specific instructor approval -> atomic grade/approval commit -> scoped audit/trace and versioned release gate.",
+    "patterns": "Prefer an explicit oracle and boundary over model authority. Retain uncertainty, scoped ownership and failed rows. Revisit this design before real-user deployment or external writes.",
+    "formulas": "Grade allow = issued instructor AND same tenant AND approved action digest AND unexpired approval AND expected attempt revision. Commit grade and approval atomically.",
+    "models": "Deterministic retained candidates and original source/arithmetic oracles. The shared Azure proposer is optional and is not authority, a silent fallback or a cloud deployment claim.",
+    "code": "evaluation.py owns versioned evaluation; durable_jobs.py/operations.py own real engine contracts; telemetry.py/traced_mcp.py own minimised correlation; capstone.py owns scope, approval and release boundaries.",
+    "tools": "Python/FastAPI, React/TypeScript, PostgreSQL, native MCP and Docker Compose. Actual Temporal/worker/UI in 23/24, separate evaluation agent in 22/24. SQL tracing is W3C-compatible, not a deployed OpenTelemetry collector. Earlier LangChain/LangGraph lessons remain separate.",
+    "glossary": "Oracle: expected contract. Critical gate: no average override. Span: timed operation, not raw content. Admission slot: durable concurrency bound. Approval: exact scoped change with expiry. Release gate: evidence decision, not a green demo."
+  },
+  "questions": [
+    {
+      "id": "q1",
+      "question": "Who supplies capstone acting tenant and role?",
+      "options": [
+        "The server's privately issued principal mapping",
+        "A client body field",
+        "A retrieved note",
+        "A planner"
+      ],
+      "correct": 0,
+      "explanation": "The server's privately issued principal mapping."
+    },
+    {
+      "id": "q2",
+      "question": "Can a learner directly grade through this capstone API?",
+      "options": [
+        "Always",
+        "No, a bound instructor-approved action is required",
+        "Only with JSON",
+        "Only after reload"
+      ],
+      "correct": 1,
+      "explanation": "No, a bound instructor-approved action is required."
+    },
+    {
+      "id": "q3",
+      "question": "What binds an approval to the intended change?",
+      "options": [
+        "Only its color",
+        "Only its URL",
+        "The exact action digest, scope, revision and expiry",
+        "Only a model answer"
+      ],
+      "correct": 2,
+      "explanation": "The exact action digest, scope, revision and expiry."
+    },
+    {
+      "id": "q4",
+      "question": "Can an expired approval still execute?",
+      "options": [
+        "Yes",
+        "Only with the same score",
+        "Only after refresh",
+        "No"
+      ],
+      "correct": 3,
+      "explanation": "No."
+    },
+    {
+      "id": "q5",
+      "question": "What happens when approved action arguments change?",
+      "options": [
+        "The old approval follows them",
+        "Digest mismatch denies the write",
+        "The role changes",
+        "The server silently rewrites them"
+      ],
+      "correct": 1,
+      "explanation": "Digest mismatch denies the write."
+    },
+    {
+      "id": "q6",
+      "question": "Why does the integrated release remain blocked?",
+      "options": [
+        "The interface is not green",
+        "The provider must be Azure",
+        "Full reviewed leaf coverage and independent/production gates are incomplete",
+        "The app has no APIs"
+      ],
+      "correct": 2,
+      "explanation": "Full reviewed leaf coverage and independent/production gates are incomplete."
+    },
+    {
+      "id": "q7",
+      "question": "What does completing twenty-four local labs establish?",
+      "options": [
+        "Local architectural learning, not enterprise or exam certification",
+        "Guaranteed CCNA success",
+        "Production identity",
+        "Independent approval"
+      ],
+      "correct": 0,
+      "explanation": "Local architectural learning, not enterprise or exam certification."
+    }
+  ]
+}

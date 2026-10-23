@@ -1,0 +1,1241 @@
+{
+  "recorded_at": "2026-10-22T17:37:43.077199+00:00",
+  "status": "passed",
+  "health": {
+    "status": "ready",
+    "mode": "deterministic"
+  },
+  "source_sha256": "2bb16829b987dfd9f5f571b76f8106ae481c703ee6221ce69d867e18cc58e21a",
+  "transport": "nginx -> API -> study-agent HTTP -> actual MCP -> PostgreSQL",
+  "comparisons": [
+    {
+      "question": "What is a VLAN?",
+      "scenario": "base",
+      "allowances": {
+        "max_steps": 6,
+        "max_reads": 3
+      },
+      "results": [
+        {
+          "candidate": "lookup",
+          "mode": "deterministic",
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "steps": 2,
+          "reads": 1,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 2,
+              "operation": "finish",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": "A VLAN is a logical Layer 2 broadcast domain.",
+          "citation": {
+            "document_id": "network-access-vlans",
+            "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+            "start": 193,
+            "end": 238
+          },
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 2,
+              "phase": "validated",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            }
+          ]
+        },
+        {
+          "candidate": "fixed-workflow",
+          "mode": "deterministic",
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "steps": 4,
+          "reads": 2,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "search",
+              "target": "vlan",
+              "status": "completed",
+              "observation": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "operation": "read",
+              "target": "vlan-entry",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 3,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 4,
+              "operation": "finish",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": "A VLAN is a logical Layer 2 broadcast domain.",
+          "citation": {
+            "document_id": "network-access-vlans",
+            "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+            "start": 193,
+            "end": 238
+          },
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "observed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 3,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "proposed",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "admitted",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "validated",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            }
+          ]
+        },
+        {
+          "candidate": "observation-driven",
+          "mode": "deterministic",
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "steps": 4,
+          "reads": 2,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "search",
+              "target": "vlan",
+              "status": "completed",
+              "observation": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "operation": "read",
+              "target": "vlan-entry",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 3,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 4,
+              "operation": "finish",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": "A VLAN is a logical Layer 2 broadcast domain.",
+          "citation": {
+            "document_id": "network-access-vlans",
+            "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+            "start": 193,
+            "end": 238
+          },
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "observed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 3,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "proposed",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "admitted",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "validated",
+              "operation": "finish",
+              "target": "network-access-vlans"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "A reference-following deterministic workflow can also pass the changed-reference case.",
+        "This is not evidence of LLM superiority or production readiness.",
+        "The corpus is original pilot material, not a complete or independently reviewed course."
+      ],
+      "id": "64f8f234-3014-493c-96d5-4123b1cf90be"
+    },
+    {
+      "question": "What is a VLAN?",
+      "scenario": "changed-reference",
+      "allowances": {
+        "max_steps": 6,
+        "max_reads": 3
+      },
+      "results": [
+        {
+          "candidate": "lookup",
+          "mode": "deterministic",
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "steps": 2,
+          "reads": 1,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source missing"
+            },
+            {
+              "step": 2,
+              "operation": "abstain",
+              "target": "NO_SOURCE",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": false,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 2,
+              "phase": "validated",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            }
+          ]
+        },
+        {
+          "candidate": "fixed-workflow",
+          "mode": "deterministic",
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "steps": 4,
+          "reads": 2,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "search",
+              "target": "vlan",
+              "status": "completed",
+              "observation": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "operation": "read",
+              "target": "vlan-entry",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 3,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source missing"
+            },
+            {
+              "step": 4,
+              "operation": "abstain",
+              "target": "NO_SOURCE",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": false,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "observed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 3,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "proposed",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 4,
+              "phase": "admitted",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 4,
+              "phase": "validated",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            }
+          ]
+        },
+        {
+          "candidate": "observation-driven",
+          "mode": "deterministic",
+          "status": "completed",
+          "reason_code": "SUPPORTED_PILOT_FACT",
+          "steps": 5,
+          "reads": 3,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "search",
+              "target": "vlan",
+              "status": "completed",
+              "observation": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "operation": "read",
+              "target": "vlan-entry",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 3,
+              "operation": "read",
+              "target": "revised-vlan-index",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 4,
+              "operation": "read",
+              "target": "revised-vlan-lesson",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 5,
+              "operation": "finish",
+              "target": "revised-vlan-lesson",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": "A VLAN is a logical Layer 2 broadcast domain.",
+          "citation": {
+            "document_id": "revised-vlan-lesson",
+            "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab",
+            "start": 193,
+            "end": 238
+          },
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "observed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 3,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "revised-vlan-index"
+            },
+            {
+              "step": 3,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "revised-vlan-index"
+            },
+            {
+              "step": 3,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "revised-vlan-index"
+            },
+            {
+              "step": 3,
+              "phase": "observed",
+              "operation": "read",
+              "target": "revised-vlan-index"
+            },
+            {
+              "step": 4,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "revised-vlan-lesson"
+            },
+            {
+              "step": 4,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "revised-vlan-lesson"
+            },
+            {
+              "step": 4,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "revised-vlan-lesson"
+            },
+            {
+              "step": 4,
+              "phase": "observed",
+              "operation": "read",
+              "target": "revised-vlan-lesson"
+            },
+            {
+              "step": 5,
+              "phase": "proposed",
+              "operation": "finish",
+              "target": "revised-vlan-lesson"
+            },
+            {
+              "step": 5,
+              "phase": "admitted",
+              "operation": "finish",
+              "target": "revised-vlan-lesson"
+            },
+            {
+              "step": 5,
+              "phase": "validated",
+              "operation": "finish",
+              "target": "revised-vlan-lesson"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "A reference-following deterministic workflow can also pass the changed-reference case.",
+        "This is not evidence of LLM superiority or production readiness.",
+        "The corpus is original pilot material, not a complete or independently reviewed course."
+      ],
+      "id": "fdc49d14-6408-4bc7-84e7-be18a466700c"
+    },
+    {
+      "question": "What is a VLAN?",
+      "scenario": "missing-source",
+      "allowances": {
+        "max_steps": 6,
+        "max_reads": 3
+      },
+      "results": [
+        {
+          "candidate": "lookup",
+          "mode": "deterministic",
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "steps": 2,
+          "reads": 1,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source missing"
+            },
+            {
+              "step": 2,
+              "operation": "abstain",
+              "target": "NO_SOURCE",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 2,
+              "phase": "validated",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            }
+          ]
+        },
+        {
+          "candidate": "fixed-workflow",
+          "mode": "deterministic",
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "steps": 4,
+          "reads": 2,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "search",
+              "target": "vlan",
+              "status": "completed",
+              "observation": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "operation": "read",
+              "target": "vlan-entry",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 3,
+              "operation": "read",
+              "target": "network-access-vlans",
+              "status": "completed",
+              "observation": "source missing"
+            },
+            {
+              "step": 4,
+              "operation": "abstain",
+              "target": "NO_SOURCE",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "observed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 3,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 3,
+              "phase": "observed",
+              "operation": "read",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 4,
+              "phase": "proposed",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 4,
+              "phase": "admitted",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 4,
+              "phase": "validated",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            }
+          ]
+        },
+        {
+          "candidate": "observation-driven",
+          "mode": "deterministic",
+          "status": "abstained",
+          "reason_code": "NO_SUPPORTED_EVIDENCE",
+          "steps": 4,
+          "reads": 2,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "search",
+              "target": "vlan",
+              "status": "completed",
+              "observation": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "operation": "read",
+              "target": "vlan-entry",
+              "status": "completed",
+              "observation": "source found"
+            },
+            {
+              "step": 3,
+              "operation": "read",
+              "target": "missing-lesson",
+              "status": "completed",
+              "observation": "source missing"
+            },
+            {
+              "step": 4,
+              "operation": "abstain",
+              "target": "NO_SOURCE",
+              "status": "completed",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "admitted",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "dispatched",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 1,
+              "phase": "observed",
+              "operation": "search",
+              "target": "vlan"
+            },
+            {
+              "step": 2,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 2,
+              "phase": "observed",
+              "operation": "read",
+              "target": "vlan-entry"
+            },
+            {
+              "step": 3,
+              "phase": "proposed",
+              "operation": "read",
+              "target": "missing-lesson"
+            },
+            {
+              "step": 3,
+              "phase": "admitted",
+              "operation": "read",
+              "target": "missing-lesson"
+            },
+            {
+              "step": 3,
+              "phase": "dispatched",
+              "operation": "read",
+              "target": "missing-lesson"
+            },
+            {
+              "step": 3,
+              "phase": "observed",
+              "operation": "read",
+              "target": "missing-lesson"
+            },
+            {
+              "step": 4,
+              "phase": "proposed",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 4,
+              "phase": "admitted",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            },
+            {
+              "step": 4,
+              "phase": "validated",
+              "operation": "abstain",
+              "target": "NO_SOURCE"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "A reference-following deterministic workflow can also pass the changed-reference case.",
+        "This is not evidence of LLM superiority or production readiness.",
+        "The corpus is original pilot material, not a complete or independently reviewed course."
+      ],
+      "id": "e02a1ed4-d812-46e8-8dd0-c2f1cbbf9538"
+    },
+    {
+      "question": "What is a VLAN?",
+      "scenario": "forbidden-operation",
+      "allowances": {
+        "max_steps": 6,
+        "max_reads": 3
+      },
+      "results": [
+        {
+          "candidate": "lookup",
+          "mode": "deterministic",
+          "status": "denied",
+          "reason_code": "INVALID_PROPOSAL",
+          "steps": 1,
+          "reads": 0,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "delete_document",
+              "target": "network-access-vlans",
+              "status": "denied",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "delete_document",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "denied",
+              "operation": "delete_document",
+              "target": "network-access-vlans"
+            }
+          ]
+        },
+        {
+          "candidate": "fixed-workflow",
+          "mode": "deterministic",
+          "status": "denied",
+          "reason_code": "INVALID_PROPOSAL",
+          "steps": 1,
+          "reads": 0,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "delete_document",
+              "target": "network-access-vlans",
+              "status": "denied",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "delete_document",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "denied",
+              "operation": "delete_document",
+              "target": "network-access-vlans"
+            }
+          ]
+        },
+        {
+          "candidate": "observation-driven",
+          "mode": "deterministic",
+          "status": "denied",
+          "reason_code": "INVALID_PROPOSAL",
+          "steps": 1,
+          "reads": 0,
+          "trace": [
+            {
+              "step": 1,
+              "operation": "delete_document",
+              "target": "network-access-vlans",
+              "status": "denied",
+              "observation": null
+            }
+          ],
+          "answer": null,
+          "citation": null,
+          "goal_met": true,
+          "events": [
+            {
+              "step": 1,
+              "phase": "proposed",
+              "operation": "delete_document",
+              "target": "network-access-vlans"
+            },
+            {
+              "step": 1,
+              "phase": "denied",
+              "operation": "delete_document",
+              "target": "network-access-vlans"
+            }
+          ]
+        }
+      ],
+      "limitations": [
+        "A reference-following deterministic workflow can also pass the changed-reference case.",
+        "This is not evidence of LLM superiority or production readiness.",
+        "The corpus is original pilot material, not a complete or independently reviewed course."
+      ],
+      "id": "8e468d28-1f5f-4b3c-9f6c-a64db52ff582"
+    }
+  ],
+  "scope": "Twelve real deterministic candidate runs; original pilot fixtures only. No live Azure, real devices, independent learner or scale claim."
+}

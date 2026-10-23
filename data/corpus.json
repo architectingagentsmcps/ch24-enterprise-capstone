@@ -1,0 +1,207 @@
+{
+  "metadata": {
+    "schema_version": 1,
+    "corpus_version": "ccna-v1.1-pilot.1",
+    "exam_version": "200-301:v1.1",
+    "coverage_status": "starter-only",
+    "blueprint_inventory_complete": false,
+    "independent_review": false,
+    "document_revision": 1,
+    "review_status": "author-draft",
+    "reviewed_at": null,
+    "authorship": "Original authored pilot learning material",
+    "rights": "Original authored learning fixtures; all rights reserved. Not Cisco courseware or exam questions.",
+    "source_references": [
+      "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+    ],
+    "domains": [
+      {
+        "id": "1.0",
+        "name": "Network Fundamentals",
+        "weight": 20
+      },
+      {
+        "id": "2.0",
+        "name": "Network Access",
+        "weight": 20
+      },
+      {
+        "id": "3.0",
+        "name": "IP Connectivity",
+        "weight": 25
+      },
+      {
+        "id": "4.0",
+        "name": "IP Services",
+        "weight": 10
+      },
+      {
+        "id": "5.0",
+        "name": "Security Fundamentals",
+        "weight": 15
+      },
+      {
+        "id": "6.0",
+        "name": "Automation and Programmability",
+        "weight": 10
+      }
+    ]
+  },
+  "documents": [
+    {
+      "id": "ipv4-subnetting",
+      "title": "IPv4 subnet boundaries",
+      "domain_id": "1.0",
+      "objective_ids": [
+        "1.6"
+      ],
+      "file": "lessons/ipv4-subnetting.md",
+      "topic": "subnetting",
+      "kind": "lesson",
+      "next_id": null,
+      "answer": null,
+      "text": "# IPv4 subnet boundaries\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 1.6. This paper exercise\ndoes not establish device-configuration proficiency or complete objective coverage.\nIndependent technical review is pending.\n\n## Explain\n\nAn IPv4 address has 32 bits. A /26 prefix reserves 26 bits for the network and\nleaves 6 host bits. Its mask is 255.255.255.192. The block contains 2^6 = 64\naddresses. For an ordinary /26 broadcast subnet, 62 are usable host addresses:\nthe network and broadcast addresses are not assigned to hosts.\n\nDo not apply the \"subtract two\" shortcut blindly to /31 point-to-point links or\n/32 host routes; these have different uses.\n\n## Worked example\n\nFor 192.0.2.70/26:\n\n- Network: 192.0.2.64.\n- First host: 192.0.2.65.\n- Last host: 192.0.2.126.\n- Broadcast: 192.0.2.127.\n- Next /26 network: 192.0.2.128.\n\nThe final-octet blocks begin at 0, 64, 128, and 192. The address 70 lies in the\n64-127 block. These addresses are documentation examples, not a deployment plan.\n\n## Common mistake\n\nAdding 64 to the host address does not find the next network. Find the block\nboundary first. A prefix describes bits, not a fixed number of decimal octets.\n\n## Practise\n\n1. What network contains 192.0.2.130/26? Answer: 192.0.2.128/26, because 130 is\n   within the 128-191 block.\n2. Can 192.0.2.127 be an ordinary host in 192.0.2.64/26? Answer: no; it is that\n   subnet's broadcast address.\n\nExplain your result before checking it with Python's standard-library ipaddress\nmodule. A calculator should verify arithmetic rather than invent an explanation.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nAddressing background: https://www.rfc-editor.org/rfc/rfc4632\nThis is an original explanation, not a reproduction of a certification lesson.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "f2f055d1c3be7c1652237fe0c8533e958eb9690db6995b103017018398833441"
+    },
+    {
+      "id": "network-access-vlans",
+      "title": "VLANs and broadcast domains",
+      "domain_id": "2.0",
+      "objective_ids": [
+        "2.1"
+      ],
+      "file": "lessons/network-access-vlans.md",
+      "topic": "vlan",
+      "kind": "lesson",
+      "next_id": null,
+      "answer": "A VLAN is a logical Layer 2 broadcast domain.",
+      "text": "# VLANs and broadcast domains\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 2.1. Independent\ntechnical review is pending. The pilot does not configure real switches.\n\n## Explain\n\nA VLAN is a logical Layer 2 broadcast domain.\n\nA Layer 2 broadcast in VLAN 10 is not ordinarily forwarded into VLAN 20 by\nswitching alone. Communication between different IP subnets on these VLANs\nrequires a routing function and permitted policy. A VLAN is not encryption\nand does not replace access control.\n\n## Worked example\n\nImagine one switch with four untagged data access ports:\n\n    Accounting A -- [VLAN 10]       [VLAN 20] -- Training A\n    Accounting B -- [VLAN 10]       [VLAN 20] -- Training B\n\nAn Accounting A ARP broadcast stays within VLAN 10's Layer 2 broadcast domain.\nThe drawing omits trunks and routing deliberately. A data access port ordinarily\nbelongs to one data VLAN; voice-VLAN configurations are a separate case.\n\nAn 802.1Q trunk can carry multiple permitted VLANs between switches. Native-VLAN\nand allowed-VLAN settings matter; \"trunk\" does not mean every VLAN is always\nforwarded or every frame is tagged.\n\n## Common mistake\n\nTwo computers plugged into the same physical switch need not share a broadcast\ndomain. Conversely, one VLAN may span several switches over suitable links.\n\n## Practise\n\n1. Does placing two ports in different VLANs encrypt their traffic? Answer: no.\n   VLAN membership separates Layer 2 forwarding domains; it is not cryptography.\n2. Can two hosts in different IP subnets communicate through Layer 2 switching\n   alone? Answer: no; their inter-subnet traffic needs a routing function.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis introduces the concept. Configuration, verification, native VLANs, voice\nVLANs, and inter-VLAN exercises still need separate reviewed modules.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "4a0a4b8551f8488ba657d888f1201cdabf33b247f412889811bc6f2a72a608ab"
+    },
+    {
+      "id": "routing-decisions",
+      "title": "Longest prefix match",
+      "domain_id": "3.0",
+      "objective_ids": [
+        "3.2"
+      ],
+      "file": "lessons/routing-decisions.md",
+      "topic": "routing",
+      "kind": "lesson",
+      "next_id": null,
+      "answer": null,
+      "text": "# Longest prefix match\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 3.2. Independent\ntechnical review is pending.\n\n## Explain\n\nFor ordinary destination-based IP forwarding, the router selects the matching\ninstalled route with the longest prefix. A larger prefix length is a more\nspecific destination match.\n\nAdministrative distance helps select between sources for the same destination\nprefix when installing routes. A protocol's metric distinguishes its candidate\npaths. Neither means \"always forward using the globally lowest number.\"\n\n## Worked example\n\nAssume the following routes are installed and their next hops are reachable:\n\n    Prefix         Next hop label\n    0.0.0.0/0      R1\n    10.0.0.0/8     R2\n    10.1.0.0/16    R3\n\nA packet for 10.1.2.3 matches all three prefixes. The /16 route is the longest\nmatch, so this example forwards toward R3. A packet for 10.9.2.3 matches the\n/8 and /0 routes and uses R2. A packet for 192.0.2.20 uses the default route R1.\n\n## Common mistake\n\nDo not compare administrative distance across differently sized matching\nprefixes to override longest prefix match. First distinguish route installation\nfrom packet forwarding.\n\n## Practise\n\n1. Add an installed 10.1.2.0/24 route toward R4. Which route matches 10.1.2.3 most\n   specifically? Answer: /24 toward R4.\n2. Remove the default route. Is 192.0.2.20 reachable using only the two remaining\n   example routes? Answer: no matching route exists in this simplified table.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nThis fixture excludes policy routing, recursive-resolution faults, and equal-cost\npath details. It is not a complete routing implementation.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "fc9d6bd808b02f83a3c8aa0cfc649019f56fd3e454ece3386bb87351aa38d847"
+    },
+    {
+      "id": "dhcp-and-dns",
+      "title": "DHCP and DNS have different jobs",
+      "domain_id": "4.0",
+      "objective_ids": [
+        "4.3"
+      ],
+      "file": "lessons/dhcp-and-dns.md",
+      "topic": "services",
+      "kind": "lesson",
+      "next_id": null,
+      "answer": null,
+      "text": "# DHCP and DNS have different jobs\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 4.3. Independent\ntechnical review is pending.\n\n## Explain\n\nDHCP can supply a host with an address lease and other network settings.\nDNS resolves names using records. DHCP does not replace DNS, and a DNS answer\ndoes not itself configure the client's interface.\n\nFor an initial DHCPv4 lease exchange, a common sequence is Discover, Offer,\nRequest, Acknowledge. Renewals do not necessarily repeat that entire broadcast\nsequence. DHCPv4 servers and clients use UDP ports 67 and 68 respectively.\n\nClassic DNS uses port 53 over UDP or TCP. Do not teach \"DNS only uses UDP.\"\n\n## Worked example\n\nA laptop joins an isolated training LAN. DHCP assigns 192.0.2.70/26, a default\ngateway, and a DNS-server address. The learner then asks DNS for a training\nserver's address. These are separate exchanges: obtaining a lease and resolving\na name.\n\nIf addressing is correct but name resolution fails, investigate DNS settings and\nresponses rather than assuming that a new address lease fixes every problem.\n\n## Common mistake\n\nA successful DNS lookup does not prove that the requested application is\nreachable. Routing, policy, and the application service still matter.\n\n## Practise\n\n1. Which service commonly provides the client's DNS-server address during\n   initial configuration? Answer: DHCP may provide it as an option.\n2. Does a static IP configuration make DNS unnecessary? Answer: no; the host\n   can still need name resolution.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nProtocol background: https://www.rfc-editor.org/rfc/rfc2131\nThis is a conceptual fixture, not captured production traffic.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "90926ea418f050893197638a841d0eef3a1891d1285be11dcd5060aebb0c02aa"
+    },
+    {
+      "id": "access-control-lists",
+      "title": "Reading an IPv4 ACL",
+      "domain_id": "5.0",
+      "objective_ids": [
+        "5.6"
+      ],
+      "file": "lessons/access-control-lists.md",
+      "topic": "security",
+      "kind": "lesson",
+      "next_id": null,
+      "answer": null,
+      "text": "# Reading an IPv4 ACL\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 5.6. Independent\ntechnical review is pending. Do not apply these illustrative rules to a device.\n\n## Explain\n\nAn ordinary ordered IPv4 access control list evaluates entries in order until\nthe first matching entry determines the permit or deny decision. An implicit\ndeny follows the configured entries. An ACL must be applied at the intended\ninterface and direction to affect the traffic being discussed.\n\nFor an IPv4 wildcard mask, a zero bit means compare that address bit; a one\nmeans ignore it. A wildcard is not simply a subnet mask with a different name.\n\n## Worked example\n\nConsider this deliberately simplified policy:\n\n    1. Permit TCP from 10.10.10.0/24 to 192.0.2.10 destination port 443.\n    2. Deny other traffic.\n\nAn example packet from 10.10.10.7 to 192.0.2.10 TCP port 443 matches rule 1.\nA packet from the same source to TCP port 22 does not match rule 1 and reaches\nthe deny. Return traffic and placement need their own design; this list alone\ndoes not establish a working stateful firewall.\n\nThe wildcard corresponding to the source /24 is 0.0.0.255.\n\n## Common mistake\n\nA broad permit placed before a more specific deny can make that later deny\nineffective for matching packets. Rule order is part of the policy.\n\n## Practise\n\n1. Does permitting destination port 443 permit destination port 22? Answer: no.\n2. What happens if no configured entry matches an ordinary IPv4 ACL?\n   Answer: the implicit deny applies.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nConfiguration syntax, placement, verification, and troubleshooting require\nadditional reviewed modules; this exercise only introduces policy reading.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "185f63a98152f17aa0eb5e2526f682def0d1d485fb5c823aaaa0c44410156d32"
+    },
+    {
+      "id": "rest-and-json",
+      "title": "Read-only REST and JSON",
+      "domain_id": "6.0",
+      "objective_ids": [
+        "6.5"
+      ],
+      "file": "lessons/rest-and-json.md",
+      "topic": "automation",
+      "kind": "lesson",
+      "next_id": null,
+      "answer": null,
+      "text": "# Read-only REST and JSON\n\nOriginal pilot lesson. Objective introduced: 200-301 v1.1, 6.5. Independent\ntechnical review is pending.\n\n## Explain\n\nA REST-style HTTP interface identifies resources and uses HTTP methods with\ndefined semantics. GET requests a representation; it should not be designed\nto change device configuration. JSON is one possible representation format,\nnot an authorization mechanism or a guarantee that an API follows REST.\n\nAuthentication identifies a caller. Authorization decides what that caller may\ndo. An agent's ability to discover an API does not grant permission to use it.\n\n## Worked example\n\nThis is an invented training interface, not a Cisco product endpoint:\n\n    GET /training/interfaces/ethernet1\n\n    {\"name\": \"ethernet1\", \"enabled\": true, \"mtu\": 1500}\n\nThe name is a JSON string, enabled is a boolean, and mtu is a number.\nA read-only learner role may inspect the representation but may not change\nthe interface. No request in this pilot reaches a real network device.\n\n## Common mistake\n\nHTTP success and valid JSON do not prove that the returned data is current,\nauthorized for the caller, or correct for the requested task.\n\n## Practise\n\n1. Is the JSON value \"true\" the same type as true? Answer: no; the first is a\n   string and the second a boolean.\n2. Should an agent turn a request to explain an interface into a configuration\n   write? Answer: no; that is a different capability requiring explicit policy.\n\n## Reference and scope\n\nObjective source: https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics\nHTTP background: https://www.rfc-editor.org/rfc/rfc9110\nThis sample does not implement a network controller or certify API competence.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "6d19e9398814dbc718c47d807061ddf7c134fef44d42c83e54be353abc22d048"
+    },
+    {
+      "id": "vlan-entry",
+      "title": "VLAN reading pointer",
+      "domain_id": "2.0",
+      "objective_ids": [
+        "2.1"
+      ],
+      "file": "pointers/vlan-entry.md",
+      "topic": "vlan",
+      "kind": "index",
+      "next_id": "network-access-vlans",
+      "answer": null,
+      "text": "# VLAN reading pointer\n\nFor this pilot's VLAN definition, read the document identified by next_id.\nThe pointer is navigation data, not an answer or a permission grant.\nThe Chapter 1 changed-reference fixture adds another pointer and renames the\nterminal document to show the limitation of a hard-coded path.\n",
+      "revision": 1,
+      "authorship": "Original authored pilot learning material",
+      "review_status": "author-draft",
+      "reviewed_at": null,
+      "source_references": [
+        "https://learningnetwork.cisco.com/s/ccna-v1-1-exam-topics"
+      ],
+      "source_sha256": "d30e0d4f7cc1628e9834bed38a7eb00cfcdee575073614b8e643e9f3bb2c092e"
+    }
+  ],
+  "corpus_sha256": "2bb16829b987dfd9f5f571b76f8106ae481c703ee6221ce69d867e18cc58e21a"
+}

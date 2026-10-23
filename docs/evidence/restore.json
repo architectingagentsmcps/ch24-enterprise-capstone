@@ -1,0 +1,21 @@
+{
+  "status": "passed",
+  "scope": "Actual pg_dump/psql into a separate temporary application database",
+  "table_sha256": {
+    "coach_jobs": "c66424ea85776dd6dd4cdec7a0ca64cd15a4ace62c4c3bd8df81995ef97c051a",
+    "comparisons": "8db0c4c50fcaeb264bf4f1baab69f036184c3aca8f6b55f9a7b18512115d5d8d",
+    "curriculum": "11781e19559292c1dc702053ce3aa7e4245bdf3a039acda573d319ad65f2f718",
+    "documents": "82882e64407b023a9a5a0fecbbc62162bf886be880cef8a96fee08677c2fd10f",
+    "durable_job_commands": "cfc3fe9a2d1381308c788257a046dcc611434dc8525cc37c1a0aaa8f6f8b35c5",
+    "evaluation_runs": "f370218ac980762bde28f8395c9308a98c6973450220a13978f4bd229b69a2fe",
+    "grade_approvals": "39643c65c73ec257c7f7d865737b2c980f86dd9970ec93f76635b96cba633aff",
+    "issued_principals": "b53e02f292d80fd11b1d6a5c7512367a65b1fea0a14089d79d45fd2a232aed5a",
+    "operation_slots": "1cff76fc847d732a5d61d1ad5aa8c3e8e3490c9020e4241de9dfbe26e7226dea",
+    "operation_spans": "f0fa7c162bd7af626cba99324428ba0f3228d52b3278e8173e4dcea6f712c42a",
+    "scoped_practice": "5ca94e27be6cca57a4a0ac1defe97b4ecd9000bc12660c1e35e0ea26157c1be9",
+    "security_audit": "554c2e63c358210d2d90d5b4ba58958aac2914eb681c4895739f40ed0354f2bd"
+  },
+  "restored_rows_identical": true,
+  "backup_sha256": "d56e72a29bd78d0bb95371f0aadd2a0efe8b9ea9742ff06fcd5638a695ee38ad",
+  "qualification": "Private application-data backup only; excludes Temporal engine DB, credentials lifecycle and production DR"
+}

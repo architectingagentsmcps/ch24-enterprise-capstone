@@ -1,0 +1,15 @@
+{
+  "status": "passed",
+  "captured_at": "2026-10-22T17:43:28.406Z",
+  "command": [
+    "docker",
+    "ps",
+    "-a",
+    "--filter",
+    "label=com.docker.compose.project=ccna-ch24",
+    "--format",
+    "table {{.Names}}\t{{.Image}}\t{{.Status}}\t{{.Ports}}"
+  ],
+  "actual_stdout": "NAMES                          IMAGE                          STATUS                     PORTS\nccna-ch24-ui-1                 ccna-ch24-ui                   Up 5 minutes               127.0.0.1:8303->8080/tcp\nccna-ch24-api-1                ccna-ch24-python:0.1.0         Up 5 minutes (healthy)     \nccna-ch24-study-agent-1        ccna-ch24-python:0.1.0         Up 6 minutes (healthy)     \nccna-ch24-workflow-worker-1    ccna-ch24-python:0.1.0         Up 6 minutes (healthy)     \nccna-ch24-evaluation-agent-1   ccna-ch24-python:0.1.0         Up 6 minutes (healthy)     \nccna-ch24-temporal-ui-1        temporalio/ui:2.34.0           Up 6 minutes               127.0.0.1:8403->8080/tcp\nccna-ch24-course-mcp-1         ccna-ch24-python:0.1.0         Up 6 minutes (healthy)     \nccna-ch24-temporal-1           temporalio/auto-setup:1.26.2   Up 6 minutes (healthy)     6933-6935/tcp, 6939/tcp, 7233-7235/tcp, 7239/tcp\nccna-ch24-seed-1               ccna-ch24-python:0.1.0         Exited (0) 6 minutes ago   \nccna-ch24-postgres-1           postgres:16.10-alpine          Up 6 minutes (healthy)     5432/tcp\n",
+  "scope": "Actual own-project Docker CLI output rendered for the book; not Docker Desktop"
+}

@@ -1,0 +1,24 @@
+{
+  "status": "passed",
+  "command": "npm audit --json --package-lock-only",
+  "package_lock_sha256": "437a1b43892aec7b9c98bc6c3ac2e049e9ae72b97289af536174a825ce9f445a",
+  "metadata": {
+    "vulnerabilities": {
+      "info": 0,
+      "low": 0,
+      "moderate": 0,
+      "high": 0,
+      "critical": 0,
+      "total": 0
+    },
+    "dependencies": {
+      "prod": 7,
+      "dev": 49,
+      "optional": 28,
+      "peer": 0,
+      "peerOptional": 0,
+      "total": 55
+    }
+  },
+  "scope": "Frontend dependency metadata only; not a full security review"
+}

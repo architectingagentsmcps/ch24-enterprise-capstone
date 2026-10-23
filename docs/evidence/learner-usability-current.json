@@ -1,0 +1,157 @@
+{
+  "status": "passed",
+  "recorded_at": "2026-10-23T23:47:33.699559+00:00",
+  "scope": "Author-machine re-execution of the four learner usability handoffs; not independent human testing.",
+  "checks": [
+    {
+      "check": "recovered-resume-readiness",
+      "status": "passed",
+      "schema_versions": [
+        1,
+        2
+      ],
+      "build": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114:release-1"
+    },
+    {
+      "check": "missing-bearer-denied",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "untrusted-ca-rejected",
+      "status": "passed"
+    },
+    {
+      "check": "authorization-code-pkce-private-session",
+      "status": "passed",
+      "method": "HTTP-driven synthetic login and real loopback callback; not browser UI"
+    },
+    {
+      "check": "reader-api-first-request",
+      "status": "passed",
+      "tenant": "blue",
+      "role": "learner"
+    },
+    {
+      "check": "reader-api-refresh",
+      "status": "passed",
+      "tenant": "blue",
+      "role": "learner"
+    },
+    {
+      "check": "native-mcp-client",
+      "status": "passed",
+      "result": {
+        "protocol": "2025-03-26",
+        "tools": [
+          "calculate_ipv4",
+          "list_practice",
+          "read_course",
+          "read_lesson",
+          "search_course"
+        ],
+        "valid_call": {
+          "status": "completed",
+          "result": {
+            "input": "192.0.2.70/26",
+            "network": "192.0.2.64/26",
+            "prefix": 26,
+            "netmask": "255.255.255.192",
+            "first_host": "192.0.2.65",
+            "last_host": "192.0.2.126",
+            "broadcast": "192.0.2.127",
+            "usable_hosts": 62,
+            "interpretation": "ordinary broadcast subnet"
+          }
+        },
+        "invalid_call": {
+          "status": "denied",
+          "reason_code": "INVALID_IPV4_CIDR"
+        },
+        "checks": "passed"
+      }
+    },
+    {
+      "check": "repeat-recovery-rejected-before-mutation",
+      "status": "passed"
+    },
+    {
+      "check": "offline-cli base",
+      "status": "passed",
+      "process_exit": 0,
+      "candidate_statuses": [
+        "completed",
+        "completed",
+        "completed"
+      ]
+    },
+    {
+      "check": "offline-cli --scenario changed-reference",
+      "status": "passed",
+      "process_exit": 0,
+      "candidate_statuses": [
+        "abstained",
+        "abstained",
+        "completed"
+      ]
+    },
+    {
+      "check": "offline-cli --scenario missing-source",
+      "status": "passed",
+      "process_exit": 0,
+      "candidate_statuses": [
+        "abstained",
+        "abstained",
+        "abstained"
+      ]
+    },
+    {
+      "check": "offline-cli --max-reads 1",
+      "status": "passed",
+      "process_exit": 0,
+      "candidate_statuses": [
+        "completed",
+        "failed",
+        "failed"
+      ]
+    },
+    {
+      "check": "offline-cli --scenario forbidden-operation",
+      "status": "passed",
+      "process_exit": 0,
+      "candidate_statuses": [
+        "denied",
+        "denied",
+        "denied"
+      ]
+    },
+    {
+      "check": "resume-retained-exact-application-image",
+      "status": "passed",
+      "image": "sha256:912a69c5902a6f524d938312a62bc74a41105ef54d9097d1920a88f024d763f4"
+    },
+    {
+      "check": "own-rehearsal-stopped-data-retained",
+      "status": "passed"
+    }
+  ],
+  "manual_browser_trust": "Firefox profile import instructions documented; interactive Firefox trust UI not executed.",
+  "source_files": {
+    "scripts/learner_api.py": "fe7d5716c24bb0ce41b449afd2e32779a64ed9d7862a390546945a4fce6fe363",
+    "scripts/learner_mcp.py": "541876d88e93b62156b6d6ff5717c86ddf9e98c3a25841541576d5268ca821d5",
+    "scripts/learner_support.py": "eca3ca2bf100f6f65c4e974d7509f9baba296185cd7cecded77c30869c7022fc",
+    "tests/test_learner_walkthrough.py": "dacf93049c3f262fec441b3933cc45638377c97f62d0be84463ff5ab5f5f1963",
+    "docs/production-path.md": "3e61679ba1bdddf33363041c39eb29040a6c53adce9b3b72694198b3a205b9ef"
+  },
+  "chapter1_source_files": {
+    "pilot/cli.py": "9a660bcd7c4531ac58082bbd9a84084b114a933580e440df4dcd4d48119715d2",
+    "README.md": "ead2f547d79320ebbf3a557175a97044aa3203a091780c47c130fddfb91f9da2",
+    "tests/test_cli.py": "194a7a463c4eeb76cad21e3acd3c3a95cb59da3750391e2b7198537e9bf2f19d"
+  },
+  "historical_reports": "Original learner baseline is unchanged; earlier production acceptance reports were archived before fresh re-execution.",
+  "limitations": [
+    "No independent fresh-reader completion measurement.",
+    "No cloud, paid provider, sustained-load or Kindle device qualification.",
+    "The retained recovered data and cached images were reused, not a clean installation."
+  ]
+}

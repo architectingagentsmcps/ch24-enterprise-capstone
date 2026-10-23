@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "image": "ccna-ch24-python:0.1.0",
+  "passed": 43,
+  "skipped": 4,
+  "skip_scope": "Other chapters' explicitly inapplicable feature endpoints",
+  "scope": "Executed inside the actual locked Python 3.12 application image"
+}

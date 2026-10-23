@@ -1,0 +1,193 @@
+name: ${REHEARSAL_PROJECT:?Run scripts/production_setup.py first}
+
+x-python: &python
+  image: ${REHEARSAL_IMAGE:?Set the isolated rehearsal image}
+  pull_policy: never
+  init: true
+  read_only: true
+  tmpfs: [/tmp]
+  cap_drop: [ALL]
+  security_opt: ["no-new-privileges:true"]
+  environment: &environment
+    CAPSTONE_AUTH_MODE: oidc
+    PROPOSAL_MODE: deterministic
+    PGHOST: ${DATABASE_SERVICE:-postgres}
+    PGDATABASE: coach
+    PGUSER: coach_app
+    PGPASSWORD_FILE: /run/secrets/app
+    PRODUCTION_CA_FILE: /run/tls/ca.crt
+    SSL_CERT_FILE: /run/tls/ca.crt
+    SCHEMA_TARGET: ${SCHEMA_TARGET:-1}
+    OIDC_ISSUER: https://localhost:${IDENTITY_PORT:-19444}/realms/coach
+    OIDC_DISCOVERY_URL: https://identity:8443/realms/coach/.well-known/openid-configuration
+    OIDC_INTROSPECTION_URL: https://identity:8443/realms/coach/protocol/openid-connect/token/introspect
+    OIDC_TOKEN_URL: https://identity:8443/realms/coach/protocol/openid-connect/token
+    OIDC_INTROSPECTION_SECRET_FILE: /run/secrets/introspection
+    OIDC_SERVICE_SECRET_FILE: /run/secrets/worker
+    MCP_URL: https://course-mcp:8002/mcp
+    TEMPORAL_ADDRESS: temporal:7233
+    EVALUATION_AGENT_URL: http://evaluation-agent:8008
+  volumes: &runtime-volumes
+    - ${REHEARSAL_PRIVATE}/app:/run/secrets/app:ro
+    - ${REHEARSAL_PRIVATE}/introspection:/run/secrets/introspection:ro
+    - ${REHEARSAL_PRIVATE}/worker:/run/secrets/worker:ro
+    - ${REHEARSAL_PRIVATE}/ca.crt:/run/tls/ca.crt:ro
+    - ${REHEARSAL_PRIVATE}/server.crt:/run/tls/server.crt:ro
+    - ${REHEARSAL_PRIVATE}/server.key:/run/tls/server.key:ro
+
+x-database: &database
+  image: postgres:16.10-alpine
+  environment:
+    POSTGRES_USER: rehearsal_admin
+    POSTGRES_DB: postgres
+    POSTGRES_PASSWORD_FILE: /run/secrets/admin
+  volumes:
+    - database:/var/lib/postgresql/data
+    - ${REHEARSAL_PRIVATE}/admin:/run/secrets/admin:ro
+    - ${REHEARSAL_PRIVATE}/owner:/run/secrets/owner:ro
+    - ${REHEARSAL_PRIVATE}/app:/run/secrets/app:ro
+    - ${REHEARSAL_PRIVATE}/identity:/run/secrets/identity:ro
+    - ${REHEARSAL_PRIVATE}/temporal:/run/secrets/temporal:ro
+    - ./production/init.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+  healthcheck:
+    test: ["CMD", "pg_isready", "-U", "rehearsal_admin", "-d", "postgres"]
+    interval: 3s
+    timeout: 3s
+    retries: 30
+
+services:
+  postgres:
+    <<: *database
+  recovery-postgres:
+    <<: *database
+    profiles: [recovery]
+    volumes:
+      - recovery-database:/var/lib/postgresql/data
+      - ${REHEARSAL_PRIVATE}/admin:/run/secrets/admin:ro
+      - ${REHEARSAL_PRIVATE}/owner:/run/secrets/owner:ro
+      - ${REHEARSAL_PRIVATE}/app:/run/secrets/app:ro
+      - ${REHEARSAL_PRIVATE}/identity:/run/secrets/identity:ro
+      - ${REHEARSAL_PRIVATE}/temporal:/run/secrets/temporal:ro
+      - ./production/init.sql:/docker-entrypoint-initdb.d/10-roles.sql:ro
+  migrate:
+    <<: *python
+    build:
+      context: .
+      args:
+        CAPSTONE_BUILD_ID: ${REHEARSAL_BUILD_ID:?Set the source-bound build identifier}
+        CAPSTONE_RELEASE: ${CAPSTONE_RELEASE:-1}
+    command: ["python", "-m", "pilot.production_runtime", "migrate"]
+    secrets:
+      - source: migration-owner
+        target: owner
+    environment:
+      <<: *environment
+      PGUSER: coach_owner
+      PGPASSWORD_FILE: /run/secrets/owner
+    depends_on:
+      postgres: {condition: service_healthy}
+  identity:
+    image: quay.io/keycloak/keycloak:26.8.1
+    entrypoint: ["/bin/bash", "-ec"]
+    command:
+      - |
+        export KC_DB_PASSWORD="$$(cat /run/secrets/identity)"
+        exec /opt/keycloak/bin/kc.sh start --import-realm
+    environment:
+      KC_DB: postgres
+      KC_DB_URL: jdbc:postgresql://${DATABASE_SERVICE:-postgres}:5432/identity
+      KC_DB_USERNAME: coach_identity
+      KC_HOSTNAME: https://localhost:${IDENTITY_PORT:-19444}
+      KC_HTTP_ENABLED: "false"
+      KC_HTTPS_CERTIFICATE_FILE: /run/tls/server.crt
+      KC_HTTPS_CERTIFICATE_KEY_FILE: /run/tls/server.key
+    volumes:
+      - ${REHEARSAL_PRIVATE}/identity:/run/secrets/identity:ro
+      - ${REHEARSAL_PRIVATE}/realm.json:/opt/keycloak/data/import/coach-realm.json:ro
+      - ${REHEARSAL_PRIVATE}/server.crt:/run/tls/server.crt:ro
+      - ${REHEARSAL_PRIVATE}/server.key:/run/tls/server.key:ro
+    ports: ["127.0.0.1:${IDENTITY_PORT:-19444}:8443"]
+    depends_on:
+      postgres: {condition: service_healthy}
+  temporal:
+    image: temporalio/auto-setup:1.26.2
+    entrypoint: ["/bin/sh", "-ec"]
+    command:
+      - |
+        export POSTGRES_PWD="$$(cat /run/secrets/temporal)"
+        exec /etc/temporal/entrypoint.sh autosetup
+    environment:
+      DB: postgres12
+      DB_PORT: 5432
+      POSTGRES_USER: coach_temporal
+      POSTGRES_SEEDS: ${DATABASE_SERVICE:-postgres}
+    volumes:
+      - ${REHEARSAL_PRIVATE}/temporal:/run/secrets/temporal:ro
+    healthcheck:
+      test: ["CMD", "tctl", "--address", "temporal:7233", "cluster", "health"]
+      interval: 5s
+      timeout: 5s
+      retries: 50
+      start_period: 20s
+    depends_on:
+      postgres: {condition: service_healthy}
+  course-mcp:
+    <<: *python
+    command: ["python", "-m", "pilot.production_runtime", "mcp"]
+    ports: ["127.0.0.1:${MCP_PORT:-19445}:8002"]
+    depends_on:
+      migrate: {condition: service_completed_successfully}
+      identity: {condition: service_started}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import socket; socket.create_connection(('localhost',8002),timeout=2).close()"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+  workflow-worker:
+    <<: *python
+    command: ["python", "-m", "pilot.production_runtime", "worker"]
+    depends_on:
+      course-mcp: {condition: service_healthy}
+      temporal: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8007',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  evaluation-agent:
+    <<: *python
+    command: ["python", "-m", "pilot.production_runtime", "evaluation"]
+    depends_on:
+      course-mcp: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8008/ready',timeout=3)"]
+      interval: 5s
+      timeout: 4s
+      retries: 30
+  api:
+    <<: *python
+    command: ["python", "-m", "pilot.production_runtime", "api"]
+    ports: ["127.0.0.1:${API_PORT:-19443}:8000"]
+    depends_on:
+      workflow-worker: {condition: service_healthy}
+      evaluation-agent: {condition: service_healthy}
+    healthcheck:
+      test: ["CMD", "python", "-c", "import ssl,urllib.request; urllib.request.urlopen('https://localhost:8000/ready',context=ssl.create_default_context(cafile='/run/tls/ca.crt'),timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 50
+      start_period: 20s
+
+volumes:
+  database:
+  recovery-database:
+
+secrets:
+  migration-owner:
+    file: ${REHEARSAL_PRIVATE}/owner
+
+networks:
+  default:
+    ipam:
+      config:
+        - subnet: ${REHEARSAL_SUBNET:?Set a non-overlapping rehearsal subnet}
