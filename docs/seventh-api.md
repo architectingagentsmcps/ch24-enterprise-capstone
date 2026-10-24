@@ -77,6 +77,15 @@ Issued bearer tokens map to server-side fictional principals. Personal jobs:
 `POST /coach/jobs/{uuid}/cancel`. Owner/tenant checks happen before engine,
 trace or cancellation access. There is no public `/jobs` bypass.
 
+`POST /coach/jobs/{uuid}/brief` accepts only `focus` = lesson/subnet/practice.
+The actual pack must be completed; otherwise 409. LangChain Core selects exact
+verified evidence and LangGraph runs `prepare -> focus -> verify`. The response
+contains the explanation, next study step, source/tool provenance, actual graph
+path and explicit deterministic qualification. Scope is checked before engine
+access. Invalid request fields return 422; changed/unsupported evidence fails
+explicitly with 503. No new native tool calls, grade writes or durable graph
+checkpoints occur. See the [worked coach guide](study-coach.md).
+
 `GET /identity`; `POST /attempts`; `GET /attempts/{uuid}`;
 `POST /approvals`; `GET /approvals/{uuid}`;
 `POST /approvals/{uuid}/decision`, `/apply`;
@@ -86,6 +95,9 @@ trace or cancellation access. There is no public `/jobs` bypass.
 flowchart LR
   Token[Private fictional capability] --> PEP[Server action / tenant / owner boundary]
   PEP --> Jobs[Scoped durable study pack]
+  Jobs --> Documents[LangChain exact evidence]
+  Documents --> Graph[LangGraph focus and verification]
+  Graph --> Brief[Cited read-only coaching brief]
   PEP --> Attempt[Owned original practice]
   Attempt --> Request[Exact action digest and expiry]
   Request --> Instructor[Scoped instructor approves or rejects]

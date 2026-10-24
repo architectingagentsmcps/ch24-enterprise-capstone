@@ -3,6 +3,7 @@
   "chapter": 24,
   "checks": [
     "chapter-specific overview",
+    "actual LangChain/LangGraph lesson/subnet/practice paths, exact provenance and downloadable brief; mobile without overflow",
     "actual scoped learner pack, role/cross-tenant denial and atomic instructor-approved grade",
     "actual scoped audit and blocked release despite an automated evaluation pass",
     "shared real native-MCP baseline preserved; responsive lab has no body overflow",

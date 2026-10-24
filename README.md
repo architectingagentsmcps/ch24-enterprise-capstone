@@ -2,6 +2,13 @@
 
 Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision.
 
+The [evidence-backed study coach](docs/study-coach.md) now uses **LangChain Core**
+for exact evidence selection and **LangGraph** for bounded lesson/subnet/practice
+routing and verification. It runs over a completed, scoped pack; **Temporal**
+retains durable execution/recovery and instructor approval still controls grades.
+In Chapter lab, finish and refresh a pack, then choose a coaching focus, inspect
+its source provenance and download the brief. No model key or paid calls needed.
+
 Standalone `ch24-enterprise-capstone`, with complete Python/React/PostgreSQL source and locked
 dependencies. No sibling repository is needed at runtime.
 
@@ -94,6 +101,8 @@ are not silently declared complete.
 shared baseline proposer via `AZURE_OPENAI_ENDPOINT`, `AZURE_OPENAI_DEPLOYMENT`,
 `AZURE_OPENAI_API_KEY`, `AZURE_OPENAI_API_VERSION`; provider failures never fall
 back silently. This is not Azure infrastructure deployment or live-Azure proof.
+The new coach remains deterministic/extractive in either setting. It is not
+open-ended LLM chat, a mastery assessment, or LangGraph durable checkpointing.
 
 ## Repository names and existing Docker data
 

@@ -190,7 +190,7 @@ def test_swagger_and_errors_are_real_contracts(client):
     assert schema["paths"]["/compare"]["post"]["responses"]["200"]["content"][
         "application/json"]["schema"]["$ref"].endswith("/SavedComparison")
     from pilot.chapter import SPEC
-    assert len(client.get("/code").json()) == {22: 7, 23: 9, 24: 13}[SPEC.number]
+    assert len(client.get("/code").json()) == {22: 7, 23: 9, 24: 14}[SPEC.number]
 
 
 def test_dependency_failure_is_explicit_503(store):

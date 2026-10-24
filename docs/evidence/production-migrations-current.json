@@ -9,14 +9,14 @@
     "newer-schema-rejected",
     "migration-gap-rejected"
   ],
-  "source_sha256": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114",
+  "source_sha256": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c",
   "source_files": {
     "Dockerfile": "b8f76b4ca0e1949b7d0005000ae1817cd414d82da9538d59b217717b3afdf166",
-    "requirements.lock": "000d943cf49a72e2b3e1e1afa994f5163ff6bf0de0a9d206bb3880b9f95b5dde",
-    "chapter.json": "7ed5078f2af8ed47305517ef4cf6cf89efa816e10415a01d563c64f690d9fab0",
+    "requirements.lock": "a6c89dcb53c82d07b65e51e9bf5ca891595a13b7a6c35c698d227613c9ae82b9",
+    "chapter.json": "f8ff1f65f63d3ec22462b9b735bfe5a5eadb7c803a047dc7c9c47d3716a8abac",
     "compose.production.yaml": "f4cca805d33dc82458387b0fdb6a18b1bab7702700666e910e6447a3cd1599bc",
     "pilot/__init__.py": "0237ecf6693ccbc2494bcaf18c268c7e80e14865125b9f3988da58fa71c3b641",
-    "pilot/api.py": "6ee9b0a143347d00a5da4603be75e7159326857e98fc1cfe76dff8ead25323ea",
+    "pilot/api.py": "d5ec577f1af426affb7e7dc66020b080af0355a8fff6c42ba65c47d27df16b91",
     "pilot/authorization.py": "335983d34159cdaa331f343c5d361700cd741ec8c88642424200021a5cb4b614",
     "pilot/azure.py": "b6862a41c888bdd0c2837541dafddb4a9847ba41b758129c7e60e33adf85bc91",
     "pilot/board.py": "9217b7a15ae66240a025a50ac7ce13d86da0efc316872ed942d97bd4dc0afb2f",
@@ -24,7 +24,7 @@
     "pilot/capabilities.py": "3a77e2f83ff4f876ce2aebfbb1cd3c1cfa6f07c079467e65761b0ffb58b1a22c",
     "pilot/capstone.py": "1b34be26a5704ebef57370223224662d1e4cc8aa1d6d45602dcc663d07dcb7cd",
     "pilot/chapter.py": "786605eca82bc0751b91dfbe5a63901f2e3946928959425af29c812f97718627",
-    "pilot/chapter_features.py": "3a8d94a56d9e50730706cd3a6dab869c0a5ffcd7488a33cf8dac4fed5b25c8cb",
+    "pilot/chapter_features.py": "ea2e7ee601281b85a35e567552e33988c4c447a4f7f1476777dfe6d388eef87f",
     "pilot/cli.py": "52bd76965c7a27cd360c1a723752d9dcb9834ed8b8e264d57e5e0396b35511b4",
     "pilot/core.py": "7f5a650683b6ee40ad48c6daddab574bc2ffd14708f296cbb4a922bb54948201",
     "pilot/corpus.py": "62efb9eee276b84175483e56d1cc6585653f5d77193d5a42f99b7a20d641f915",
@@ -58,6 +58,7 @@
     "pilot/selection.py": "55baec2b0cd7367a6f4641a5b527b775ad02feeb3e463016a41e4c8ff6d4a1df",
     "pilot/store.py": "9577b4ebd45043d25b1fad5197200c10ffcb5dbd3ac4575566fed4bef457dfa1",
     "pilot/study_agent.py": "4a1012046643dae1038dda44d4a84533f041c0a54516047f21f1120d43a9d0c6",
+    "pilot/study_coach.py": "ad496354a8a116be6cf362ca913849b19b3477ca4a1bb97a86f3c33770f8bf01",
     "pilot/supervisor_agent.py": "33abc7d857f1cfdd94a0d834545e034d18b3c00790e9cb95234030fb5255b8e1",
     "pilot/team_client.py": "2f90715836fe073869ef8ffe2eb843457f82db77d7691761f4a1ee5cac9d69c7",
     "pilot/telemetry.py": "6847fb6469980c265c07a248a5791c80b575c552e963ea8831589377a7faa4cb",
@@ -72,9 +73,9 @@
     "scripts/production_deploy.py": "b62f5cb455aaa36e763bb0a9f41dac1b8064798a0efd63a885b33023bb9439f4",
     "scripts/production_login.py": "8d235d8a0b4a2e2fd210aaf2e8da29e0e08c313d989a5298bfc0bc2a64a38b10",
     "scripts/production_migrations.py": "a6bcfb9aaab64f49688eade8ee6707a92151ef90f467f0d609580b943e0c49ca",
-    "scripts/production_operations.py": "423162c61a60c5bfc004360d38950653cc59419cedb06cf7775d5896afdd9d1c",
+    "scripts/production_operations.py": "8e7bd8d07035055c606ed2347130f1f8913fec05295416913a2010832d9ee54d",
     "scripts/production_setup.py": "89a0ece30542936c196958cc31f3aa8c4799fb55ac179c88103dc69ee2ad94f0",
-    "scripts/production_verify.py": "984b8d1b68c73799fd77ef4caea58d023ae4223c5b25da1b53be8f715d012285"
+    "scripts/production_verify.py": "f8fe568e4df5ba1f9fd48378e0a2707fa439984e85d097b6debe8eeccd8f94ca"
   },
-  "running_image": "aiaprod-9ec20aa0:source-092e0f4eb35e-release-1"
+  "running_image": "aiaprod-e39d9a54:source-ec65c0f79d2b-release-1"
 }

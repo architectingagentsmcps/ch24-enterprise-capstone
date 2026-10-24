@@ -10,7 +10,7 @@
     "gate": {
       "status": "blocked",
       "automated_gate": true,
-      "evaluation_id": "0f397a17-ebba-4684-9a60-d0bd69303040",
+      "evaluation_id": "0e134f0d-f9f1-478c-a9a8-13aa956a4c13",
       "dataset_sha256": "478b58104bb2a8264e7c6f9cf61ba6a558ae16dc19bf2a0f5d436f5ee866e3bd",
       "introductory_lessons": 6,
       "reviewed_lessons": 0,
@@ -25,10 +25,10 @@
     "job": {
       "status": "completed",
       "reason_code": "RECOVERED_PACK_VERIFIED",
-      "workflow_id": "recoverable-pack-e2330d25-b70e-4a08-9281-aebc5798369d",
-      "run_id": "099f4838-67cc-4999-bfd1-02824c82d57e",
+      "workflow_id": "recoverable-pack-290f15ea-c183-408e-9639-6765c799ddbf",
+      "run_id": "020eb1c1-c3c9-4ec9-826c-b803505ca9c7",
       "replayed": false,
-      "trace_id": "e2330d25b70e4a089281aebc5798369d",
+      "trace_id": "290f15eac183408e96396765c799ddbf",
       "results": [
         {
           "document_id": "network-access-vlans",
@@ -72,5 +72,5 @@
       "job.start"
     ]
   },
-  "recorded_at": "2026-10-22T17:37:46.401770+00:00"
+  "recorded_at": "2026-10-24T00:24:47.779339+00:00"
 }

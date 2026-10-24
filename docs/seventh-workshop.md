@@ -51,6 +51,11 @@ There is no automatic production cutover/rollback claim.
 ## 24: compose boundaries without weakening them
 
 As blue learner, generate a scoped pack and create an original attempt.
+After refreshing a completed pack, build each of the three
+[evidence-backed coaching views](study-coach.md). Explain the quoted lesson,
+check the subnet bounds, then try the worked practice. Inspect the actual
+`prepare -> focus -> verify` path and source provenance; do not treat a polished
+answer as evidence of learner mastery.
 Request its exact grade approval. Try approving as learner and reading as
 green learner: actual role/tenant boundaries must deny. Resolve blue instructor,
 read the approval, approve, apply and reapply. The attempt revision increases
@@ -63,8 +68,11 @@ independent technical/fresh-reader evidence and production gates are incomplete.
 
 **ADR:** server-issued fictional principals scope every personal integration.
 An exact action digest, deadline and atomic approval/grade transaction protect
-the only consequential action. Reuse real Temporal and evaluation interfaces,
-not every prior framework just to display logos. Earlier LangChain/LangGraph
-labs remain independently runnable examples, not unnecessary capstone engines.
+the only consequential action. LangChain Core makes exact source evidence
+inspectable; LangGraph chooses and verifies one bounded coaching view.
+Temporal remains the sole durable execution/recovery authority. Run the graph
+after the verified pack, not in replay code or a competing checkpoint store.
+Keep all grade writes out of the graph. This is purposeful composition, not
+adding framework logos or claiming that deterministic extraction is a live LLM.
 Revisit with real IAM, revocation, privacy retention, multi-tenant operational
 admission, writes, rollout/rollback and full engine/application DR requirements.

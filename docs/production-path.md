@@ -5,6 +5,13 @@ This opt-in path replaces fictional login capabilities with a real local identit
 provider, then exercises deployment, rollback and coordinated recovery. It does
 not turn the learning Compose file into a production deployment.
 
+The capstone also has an [evidence-backed study coach](study-coach.md).
+LangChain Core selects exact support from a completed scoped pack; LangGraph
+routes lesson, subnet or practice help through a final evidence check. Temporal
+still owns durable execution and recovery, and the graph cannot approve or
+change grades. Follow that guide's UI exercise or private-token HTTPS example.
+This is a deterministic, inspectable learning path, not a live-LLM tutor.
+
 ## Keep the two stacks separate
 
 Leave `compose.yaml`, its project name and its database alone. The new

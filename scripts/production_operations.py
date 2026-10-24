@@ -147,6 +147,11 @@ def run(rehearsal, normal_report):
     if (recovered["workflow_id"] != job["workflow_id"] or recovered["run_id"] != job["run_id"]
             or history["events"][:len(events["events"])] != events["events"]):
         raise AssertionError("Recovery did not retain the exact workflow execution and history prefix")
+    brief = rehearsal.expect("verified-coaching-after-recovery", rehearsal.request(
+        "POST", "/coach/jobs/" + request_id + "/brief", "maya", json={"focus": "subnet"}), 200)
+    if (brief["graph_path"] != ["prepare", "subnet", "verify"]
+            or "Usable hosts: 62" not in brief["explanation"]):
+        raise AssertionError("Recovered workflow could not produce its verified coaching brief")
     retained = baseline["preserved"]
     attempt = rehearsal.expect("grade-after-recovery", rehearsal.request(
         "GET", "/attempts/" + retained["attempt_id"], "maya"), 200)

@@ -2,17 +2,17 @@
   "number": 24,
   "slug": "enterprise-capstone",
   "title": "Compose the Boundaries",
-  "goal": "Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision.",
+  "goal": "Turn a scoped durable pack into evidence-backed coaching with LangChain and LangGraph, while preserving Temporal recovery, instructor approval and an honest release decision.",
   "port": 8303,
   "knowledge": {
-    "about": "Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision. Original partial v1.1 author-draft curriculum. A local functional capstone is not a certified release.",
-    "concept": "Integrate scoped durable study packs, original practice, instructor approval, safe traces and an honest blocked release decision. Change one input and retain the denied or failed outcome.",
-    "architecture": "Issued principal -> action/tenant/owner boundary -> scoped Temporal jobs and practice -> action-specific instructor approval -> atomic grade/approval commit -> scoped audit/trace and versioned release gate.",
+    "about": "Maya needs more than a pack: one idea to explain, subnet boundaries to check and worked practice to try. LangChain selects exact evidence and LangGraph routes and verifies her coaching view. Temporal recovery and instructor approval remain separate. The original partial v1.1 curriculum is author-draft, not a certified release.",
+    "concept": "A useful coaching answer must show its support. Build lesson, subnet and practice briefs from a completed pack; inspect exact evidence and the actual graph path. A graph may suggest study, but it cannot grade.",
+    "architecture": "Principal -> owner/tenant boundary -> completed Temporal pack -> LangChain Document and select/extract runnables -> LangGraph prepare -> lesson|subnet|practice -> verify -> read-only brief. Separate exact-action instructor approval -> atomic grade commit; safe audit and blocked release gate.",
     "patterns": "Prefer an explicit oracle and boundary over model authority. Retain uncertainty, scoped ownership and failed rows. Revisit this design before real-user deployment or external writes.",
     "formulas": "Grade allow = issued instructor AND same tenant AND approved action digest AND unexpired approval AND expected attempt revision. Commit grade and approval atomically.",
     "models": "Deterministic retained candidates and original source/arithmetic oracles. The shared Azure proposer is optional and is not authority, a silent fallback or a cloud deployment claim.",
-    "code": "evaluation.py owns versioned evaluation; durable_jobs.py/operations.py own real engine contracts; telemetry.py/traced_mcp.py own minimised correlation; capstone.py owns scope, approval and release boundaries.",
-    "tools": "Python/FastAPI, React/TypeScript, PostgreSQL, native MCP and Docker Compose. Actual Temporal/worker/UI in 23/24, separate evaluation agent in 22/24. SQL tracing is W3C-compatible, not a deployed OpenTelemetry collector. Earlier LangChain/LangGraph lessons remain separate.",
+    "code": "study_coach.py owns exact LangChain evidence extraction and the bounded conditional LangGraph. durable_jobs.py/operations.py own engine contracts; capstone.py owns scope, approval and release boundaries. evaluation.py owns evaluation and telemetry.py/traced_mcp.py own minimised correlation.",
+    "tools": "LangChain Core Document/RunnableLambda and compiled LangGraph StateGraph, Python/FastAPI, React/TypeScript, PostgreSQL, native MCP and Docker Compose. Temporal alone owns durable workflow recovery. Coaching has no LLM, provider, grade writer or external tracing. SQL tracing is W3C-compatible, not a deployed OpenTelemetry collector.",
     "glossary": "Oracle: expected contract. Critical gate: no average override. Span: timed operation, not raw content. Admission slot: durable concurrency bound. Approval: exact scoped change with expiry. Release gate: evidence decision, not a green demo."
   },
   "questions": [
@@ -54,15 +54,15 @@
     },
     {
       "id": "q4",
-      "question": "Can an expired approval still execute?",
+      "question": "Which component still owns durable retries and recovery after adding the coaching graph?",
       "options": [
-        "Yes",
-        "Only with the same score",
-        "Only after refresh",
-        "No"
+        "The LangChain document",
+        "A second LangGraph checkpoint store",
+        "The browser",
+        "Temporal"
       ],
       "correct": 3,
-      "explanation": "No."
+      "explanation": "Temporal remains the sole durable authority. LangGraph routes and verifies a local read-only view after the pack completes; it does not replace workflow history or recovery."
     },
     {
       "id": "q5",

@@ -73,6 +73,23 @@ try{
       assert.equal((await waitJob(key,process.env.LEARNER_BLUE_TOKEN)).status,"completed");
       await button("Refresh actual job and trace").first().click();
       await page.getByRole("heading",{name:"Durable job: completed",exact:true}).waitFor();
+      for(const [focus,title] of [["lesson","One idea to explain back"],["subnet","Check the subnet boundaries"],
+        ["practice","Work through the original practice"]]){
+        await page.getByLabel("Coaching focus",{exact:true}).selectOption(focus);
+        await button("Build verified coaching brief").click();
+        await page.getByRole("heading",{name:title,exact:true}).waitFor();
+        await page.getByText(`Actual LangGraph path: prepare → ${focus} → verify`,{exact:true}).waitFor();
+        if(focus==="subnet")await page.locator("pre").filter({hasText:"Usable hosts: 62"}).waitFor();
+      }
+      await page.getByText("Inspect exact evidence and provenance",{exact:true}).click();
+      const briefDownload=page.waitForEvent("download");
+      await button("Download verified coaching brief").click();
+      assert.equal((await briefDownload).suggestedFilename(),"verified-coaching-brief.json");
+      await screenshot("verified-coaching-desktop");
+      await page.setViewportSize({width:390,height:844});await screenshot("verified-coaching-mobile");
+      assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth));
+      await page.setViewportSize({width:1440,height:1000});
+      checks.push("actual LangChain/LangGraph lesson/subnet/practice paths, exact provenance and downloadable brief; mobile without overflow");
       await button("Create my practice attempt").click();
       await page.getByText("Attempt revision: 0 · score: ungraded",{exact:true}).waitFor();
       await button("Request exact grade approval").click();
@@ -81,6 +98,8 @@ try{
       await page.getByRole("alert").filter({hasText:"ROLE_DENIED"}).waitFor();
       await screenshot("approval-role-denial-desktop");
       await login("LEARNER_GREEN","lee · green · learner");
+      assert.equal(await page.getByRole("heading",{name:"Work through the original practice",exact:true}).count(),0);
+      assert.ok(await button("Build verified coaching brief").isDisabled());
       await button("Refresh actual job and trace").first().click();
       await page.getByRole("alert").filter({hasText:"JOB_SCOPE_DENIED"}).waitFor();
       await login("INSTRUCTOR_BLUE","instructor · blue · instructor");

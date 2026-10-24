@@ -52,3 +52,17 @@ network TLS and further least-privilege topology qualification remain open.
 The reader-facing release gate is still **blocked**. No local pass replaces
 reviewed curriculum, live-model quality/cost/safety evidence or independent
 technical/fresh-reader acceptance.
+
+## Evidence-backed coaching integration
+
+The [worked coach](study-coach.md) adds a scoped typed brief endpoint and
+desktop/mobile UI without changing the durable job contract or database schema.
+LangChain Core `Document` and runnable composition select exact source evidence;
+a compiled conditional LangGraph verifies one lesson/subnet/practice branch.
+Temporal still owns recovery; approval still owns grades. The graph has no
+provider, native tool or write capability and external tracing is disabled.
+`tests/test_study_coach.py` covers the six lessons, all focuses, exact provenance,
+unsupported evidence, special subnet bounds, limits, scope and no-network behavior.
+HTTPS acceptance and coordinated recovery also execute the new graph. These
+controls extend FR-01, FR-04, FR-06 and FR-12; they do not remove the open gates
+above or establish live-model teaching quality.

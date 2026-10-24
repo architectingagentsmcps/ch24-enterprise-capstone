@@ -1,5 +1,5 @@
 {
-  "recorded_at": "2026-10-22T17:37:43.077199+00:00",
+  "recorded_at": "2026-10-24T00:24:45.920883+00:00",
   "status": "passed",
   "health": {
     "status": "ready",
@@ -374,7 +374,7 @@
         "This is not evidence of LLM superiority or production readiness.",
         "The corpus is original pilot material, not a complete or independently reviewed course."
       ],
-      "id": "64f8f234-3014-493c-96d5-4123b1cf90be"
+      "id": "c5ac0aa4-65c2-49cd-82e4-169bce3513a7"
     },
     {
       "question": "What is a VLAN?",
@@ -763,7 +763,7 @@
         "This is not evidence of LLM superiority or production readiness.",
         "The corpus is original pilot material, not a complete or independently reviewed course."
       ],
-      "id": "fdc49d14-6408-4bc7-84e7-be18a466700c"
+      "id": "d3dfcb20-bd51-4f33-ab59-7157eb432a4c"
     },
     {
       "question": "What is a VLAN?",
@@ -1116,7 +1116,7 @@
         "This is not evidence of LLM superiority or production readiness.",
         "The corpus is original pilot material, not a complete or independently reviewed course."
       ],
-      "id": "e02a1ed4-d812-46e8-8dd0-c2f1cbbf9538"
+      "id": "7afcfb86-f413-47fb-935f-dd5fc1751b83"
     },
     {
       "question": "What is a VLAN?",
@@ -1234,7 +1234,7 @@
         "This is not evidence of LLM superiority or production readiness.",
         "The corpus is original pilot material, not a complete or independently reviewed course."
       ],
-      "id": "8e468d28-1f5f-4b3c-9f6c-a64db52ff582"
+      "id": "10e41862-778c-4426-90bd-9c33746dc6aa"
     }
   ],
   "scope": "Twelve real deterministic candidate runs; original pilot fixtures only. No live Azure, real devices, independent learner or scale claim."

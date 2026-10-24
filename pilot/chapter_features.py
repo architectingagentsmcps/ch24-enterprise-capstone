@@ -1,6 +1,6 @@
 from uuid import UUID
 
-from fastapi import Header
+from fastapi import Header, HTTPException
 from sqlalchemy import select
 
 from . import capstone
@@ -12,6 +12,7 @@ from .evaluation_client import run_evaluation
 from .mcp_client import RemoteTools
 from .operations import Operations, TraceOut
 from .resilience_models import JobIn, JobOut, JobEvents
+from .study_coach import BriefIn, BriefOut, build_brief
 
 initialize = capstone.initialize
 MCP_TOOLS = [read_lesson, list_practice, calculate_ipv4]
@@ -45,6 +46,15 @@ def register(app, database, compare_handler, feature_tools):
     async def events(identity: UUID, authorization: str | None = Header(default=None)):
         capstone.job_scope(database(), principal(authorization), identity)
         return await jobs.events(identity)
+
+    @app.post("/coach/jobs/{identity}/brief", response_model=BriefOut)
+    async def brief(identity: UUID, request: BriefIn, authorization: str | None = Header(default=None)):
+        actor = principal(authorization)
+        capstone.job_scope(database(), actor, identity)
+        pack = await jobs.result(identity)
+        if pack.status != "completed":
+            raise HTTPException(409, "COACH_COMPLETED_PACK_REQUIRED")
+        return await build_brief(database(), identity, request, pack)
 
     @app.get("/coach/jobs/{identity}/trace", response_model=TraceOut)
     async def trace(identity: UUID, authorization: str | None = Header(default=None)):

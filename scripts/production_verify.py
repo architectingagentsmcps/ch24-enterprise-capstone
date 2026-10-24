@@ -102,7 +102,6 @@ class Rehearsal:
         for name in ("maya", "jamal", "lee", "instructor"):
             self.token(name)
             self.expect("real-oidc-" + name, self.request("GET", "/identity", name), 200)
-        expiry_deadline = time.monotonic() + self.tokens["jamal"]["expires_in"] + 1
         try:
             with httpx.Client(timeout=5, trust_env=False) as untrusted:
                 untrusted.get(self.base + "/ready")
@@ -168,6 +167,8 @@ class Rehearsal:
         for request, response in zip(requests, responses):
             if response.status_code == 200:
                 job_id = request["request_id"]
+                self.expect("deny-coaching-nonterminal-pack", self.request(
+                    "POST", "/coach/jobs/" + job_id + "/brief", "maya", json={}), 409)
                 self.expect("deny-cross-tenant-job", self.request(
                     "GET", "/coach/jobs/" + job_id, "lee"), 403)
                 self.expect("cancel-admitted-job", self.request(
@@ -184,11 +185,45 @@ class Rehearsal:
                 if result.json()["status"] != "cancelled":
                     raise AssertionError("Pause fixture did not reach the expected cancelled state")
                 self.checks.append({"check": "workflow-cancellation-terminal", "status": "passed"})
+        self.token("maya")
+        self.token("jamal")
+        self.token("lee")
+        job_id = str(uuid4())
+        self.expect("start-coaching-pack", self.request("POST", "/coach/jobs", "maya", json={
+            "request_id": job_id, "allow_draft_preview": True}), 200)
+        deadline = time.monotonic() + 60
+        while time.monotonic() < deadline:
+            result = self.request("GET", "/coach/jobs/" + job_id, "maya")
+            result.raise_for_status()
+            if result.json()["status"] == "completed":
+                break
+            if result.json()["status"] not in ("running", "pending"):
+                raise AssertionError("Coaching source pack did not complete")
+            time.sleep(0.5)
+        else:
+            raise TimeoutError("Coaching source pack did not complete within 60 seconds")
+        for focus in ("lesson", "subnet", "practice"):
+            brief = self.expect("langchain-langgraph-coaching-" + focus, self.request(
+                "POST", "/coach/jobs/" + job_id + "/brief", "maya", json={"focus": focus}), 200)
+            if (brief["graph_path"] != ["prepare", focus, "verify"] or brief["provider_calls"] != 0
+                    or brief["protected_writes"] != 0
+                    or brief["explanation"] != brief["evidence"][0]["quote"]):
+                raise AssertionError("Coaching evidence/path contract failed")
+            if focus == "subnet" and "Usable hosts: 62" not in brief["explanation"]:
+                raise AssertionError("Verified subnet was not carried into the coaching brief")
+        for user in ("jamal", "lee"):
+            self.expect("deny-coaching-scope-" + user, self.request(
+                "POST", "/coach/jobs/" + job_id + "/brief", user, json={}), 403)
+        self.expect("deny-coaching-missing-bearer", self.request(
+            "POST", "/coach/jobs/" + job_id + "/brief", json={}), 401)
+        self.expect("deny-coaching-grade-field", self.request(
+            "POST", "/coach/jobs/" + job_id + "/brief", "maya", json={"score": 1}), 422)
         logout = self.client.post(self.issuer + "/protocol/openid-connect/logout", data={
             "client_id": "coach-acceptance", "refresh_token": self.tokens["lee"]["refresh_token"]})
         if logout.status_code != 204:
             raise AssertionError("Identity logout failed")
         self.expect("revocation-effective-online", self.request("GET", "/identity", "lee"), 401)
+        expiry_deadline = time.monotonic() + self.tokens["jamal"]["expires_in"] + 1
         time.sleep(max(0, expiry_deadline - time.monotonic()))
         self.expect("expired-access-token-rejected", self.request("GET", "/identity", "jamal"), 401)
         self.compose("stop", "identity")

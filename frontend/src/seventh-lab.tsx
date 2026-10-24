@@ -11,6 +11,10 @@ interface Approval {id:string;revision:number;state:string;digest:string;expires
 interface Attempt {id:string;revision:number;score:number|null}
 interface Gate {status:string;automated_gate:boolean;pending_gates:string[];introductory_lessons:number;reviewed_lessons:number}
 interface Command {request_id:string;allow_draft_preview:boolean;fixture:"base"|"pause";max_tasks:3}
+type Focus="lesson"|"subnet"|"practice";
+interface Brief {job_id:string;focus:Focus;title:string;explanation:string;next_step:string;
+  graph_path:string[];mode:string;qualification:string;
+  evidence:{kind:Focus;reference:string;source_sha256:string;start:number;end:number;quote:string}[]}
 function download(value:unknown,name:string){
   const url=URL.createObjectURL(new Blob([JSON.stringify(value,null,2)],{type:"application/json"}));
   const link=document.createElement("a");link.href=url;link.download=name;link.click();URL.revokeObjectURL(url);
@@ -18,7 +22,7 @@ function download(value:unknown,name:string){
 export function ChapterFlow({number}:{number:number}){
   const steps:Record<number,string[]>={22:["Version original inputs","Execute native capabilities","Keep every failed row","Block critical regressions"],
     23:["Admit two durable jobs","Correlate actual services","Observe cancel and retry","Restore application data"],
-    24:["Resolve issued identity","Scope every protected record","Approve the exact change","Keep release gates honest"]};
+    24:["Resolve issued identity","Build a verified coaching brief","Approve the exact change","Keep release gates honest"]};
   return <div className="learning-flow"><div className="learner-portrait">
     <svg viewBox="0 0 80 90" role="img" aria-label="Maya, our learner"><circle cx="40" cy="26" r="18" fill="#edc097"/>
       <path d="M12 85V65Q15 47 40 47Q65 47 68 65V85Z" fill="#176b61"/></svg><strong>Maya's final checkpoints</strong></div>
@@ -39,6 +43,7 @@ export function ChapterLab({chapter}:{chapter:Chapter}){
   const [approval,setApproval]=useState<Approval|null>(null),[approvalId,setApprovalId]=useState("");
   const [gate,setGate]=useState<Gate|null>(null);
   const [audit,setAudit]=useState<unknown[]|null>(null);
+  const [focus,setFocus]=useState<Focus>("lesson"),[brief,setBrief]=useState<Brief|null>(null);
   const storageKey=`ccna-ch${chapter.number}-command`;
   const headers:Record<string,string>={"Content-Type":"application/json",...(token?{Authorization:`Bearer ${token}`}:{})};
   const path=capstone?"/coach/jobs":"/jobs";
@@ -63,6 +68,7 @@ export function ChapterLab({chapter}:{chapter:Chapter}){
         const person=await api<{subject:string;tenant:string;role:string}>("/identity",{headers:{Authorization:`Bearer ${draft}`}});
         setToken(draft);setDraft("");setWho(`${person.subject} · ${person.tenant} · ${person.role}`);
         setAttempt(null);setApproval(null);setJob(null);setTrace(null);setReports([]);setGate(null);setAudit(null);
+        setBrief(null);
       }else if(kind==="evaluation"){
         const value=await api<Evaluation>(capstone?"/release-evaluations":"/evaluations",
           {...post({candidate,allow_draft_preview:preview}),headers});
@@ -71,8 +77,12 @@ export function ChapterLab({chapter}:{chapter:Chapter}){
       }else if(kind==="start"||kind==="retry"){
         const command:Command|null=kind==="retry"?saved:{request_id:crypto.randomUUID(),allow_draft_preview:preview,max_tasks:3,fixture};
         if(!command)throw new Error("No saved request to reconcile.");
-        localStorage.setItem(storageKey,JSON.stringify(command));setSaved(command);setTrace(null);
+        localStorage.setItem(storageKey,JSON.stringify(command));setSaved(command);setTrace(null);setBrief(null);setJob(null);
         setJob(await api<Job>(path,{...post(command),headers}));
+      }else if(kind==="brief"){
+        if(!saved||job?.status!=="completed")throw new Error("Refresh a completed study pack first.");
+        setBrief(null);
+        setBrief(await api<Brief>(`${path}/${saved.request_id}/brief`,{...post({focus}),headers}));
       }else if(kind==="refresh"||kind==="cancel"){
         if(!saved)throw new Error("No saved job.");
         const value=await api<Job>(`${path}/${saved.request_id}${kind==="cancel"?"/cancel":""}`,
@@ -117,7 +127,7 @@ export function ChapterLab({chapter}:{chapter:Chapter}){
           <option value="base">Normal pack</option><option value="pause">Durable timer for cancellation</option></select></label>
         {button("Start durable study pack","start")}{button("Retry saved command","retry",!saved)}
         {button("Refresh actual job and trace","refresh",!saved)}{button("Request actual cancellation","cancel",!saved)}
-        <button disabled={busy} onClick={()=>{try{localStorage.removeItem(storageKey);setSaved(null);setJob(null);setTrace(null);setError("");}catch(e){setError(message(e));}}}>
+        <button disabled={busy} onClick={()=>{try{localStorage.removeItem(storageKey);setSaved(null);setJob(null);setTrace(null);setBrief(null);setError("");}catch(e){setError(message(e));}}}>
           Clear saved command</button>
         {saved&&<p className="source">Saved request: {saved.request_id}</p>}
         <p>Two active jobs maximum. Cancellation is not complete until the engine reports cancelled. Clearing this browser command does not cancel remote work.</p>
@@ -126,6 +136,23 @@ export function ChapterLab({chapter}:{chapter:Chapter}){
     {error&&<p className="error" role="alert">{error}</p>}
     {job&&<section className="panel source"><h2>Durable job: {job.status}</h2><p>{job.reason_code}</p>
       <p>{job.workflow_id}</p><p>Verified attempts: {job.attempts.join(", ")||"pending"}</p></section>}
+    {capstone&&<section className="panel source"><h2>Evidence-backed study coach</h2>
+      <p>Finish a durable pack and refresh it, then choose what you want to understand.
+        LangChain selects exact evidence; LangGraph routes and verifies the result locally.</p>
+      <label>Coaching focus<select aria-label="Coaching focus" value={focus} onChange={e=>{
+        const value=e.target.value;if(value==="lesson"||value==="subnet"||value==="practice"){setFocus(value);setBrief(null);}
+      }}><option value="lesson">Explain the lesson</option><option value="subnet">Check subnet boundaries</option>
+        <option value="practice">Try the worked practice</option></select></label>
+      {button("Build verified coaching brief","brief",!saved||job?.status!=="completed")}
+      {brief&&<><h3>{brief.title}</h3><pre>{brief.explanation}</pre><p>{brief.next_step}</p>
+        <p>Actual LangGraph path: {brief.graph_path.join(" → ")}</p>
+        <details><summary>Inspect exact evidence and provenance</summary>
+          {brief.evidence.map(item=><div key={item.kind}><p>{item.kind}: {item.reference}</p>
+            <p>Characters {item.start}–{item.end} (end exclusive; source text or formatted calculation)</p>
+            <code>{item.source_sha256}</code><blockquote>{item.quote}</blockquote></div>)}</details>
+        <p>{brief.qualification}</p><button onClick={()=>download(brief,"verified-coaching-brief.json")}>
+          Download verified coaching brief</button></>}
+    </section>}
     {trace&&<section className="panel source"><h2>Actual service trace</h2><p>{trace.trace_id}</p>
       <ul>{Array.from(new Set(trace.spans.map(s=>s.component))).map(s=><li key={s}>{s}</li>)}</ul>
       <details><summary>Safe measured spans</summary><pre>{JSON.stringify(trace.spans,null,2)}</pre></details>

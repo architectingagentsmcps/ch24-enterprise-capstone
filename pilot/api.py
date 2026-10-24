@@ -119,7 +119,8 @@ def create_app(store=None, compare_handler=remote_compare, feature_tools=None):
             names += ("durable_jobs.py", "operations.py", "telemetry.py", "traced_mcp.py", "recovery_worker.py")
         elif SPEC.number == 24:
             names += ("authorization.py", "capstone.py", "durable_jobs.py", "operations.py", "telemetry.py",
-                      "traced_mcp.py", "evaluation.py", "evaluation_client.py", "recovery_worker.py")
+                      "traced_mcp.py", "evaluation.py", "evaluation_client.py", "recovery_worker.py",
+                      "study_coach.py")
         elif SPEC.number == 10:
             names += ("capabilities.py",)
         elif SPEC.number == 11:

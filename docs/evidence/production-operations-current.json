@@ -1,14 +1,14 @@
 {
   "status": "passed",
   "scope": "Local quiesced snapshot; not continuous-production DR",
-  "source_sha256": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114",
+  "source_sha256": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c",
   "source_files": {
     "Dockerfile": "b8f76b4ca0e1949b7d0005000ae1817cd414d82da9538d59b217717b3afdf166",
-    "requirements.lock": "000d943cf49a72e2b3e1e1afa994f5163ff6bf0de0a9d206bb3880b9f95b5dde",
-    "chapter.json": "7ed5078f2af8ed47305517ef4cf6cf89efa816e10415a01d563c64f690d9fab0",
+    "requirements.lock": "a6c89dcb53c82d07b65e51e9bf5ca891595a13b7a6c35c698d227613c9ae82b9",
+    "chapter.json": "f8ff1f65f63d3ec22462b9b735bfe5a5eadb7c803a047dc7c9c47d3716a8abac",
     "compose.production.yaml": "f4cca805d33dc82458387b0fdb6a18b1bab7702700666e910e6447a3cd1599bc",
     "pilot/__init__.py": "0237ecf6693ccbc2494bcaf18c268c7e80e14865125b9f3988da58fa71c3b641",
-    "pilot/api.py": "6ee9b0a143347d00a5da4603be75e7159326857e98fc1cfe76dff8ead25323ea",
+    "pilot/api.py": "d5ec577f1af426affb7e7dc66020b080af0355a8fff6c42ba65c47d27df16b91",
     "pilot/authorization.py": "335983d34159cdaa331f343c5d361700cd741ec8c88642424200021a5cb4b614",
     "pilot/azure.py": "b6862a41c888bdd0c2837541dafddb4a9847ba41b758129c7e60e33adf85bc91",
     "pilot/board.py": "9217b7a15ae66240a025a50ac7ce13d86da0efc316872ed942d97bd4dc0afb2f",
@@ -16,7 +16,7 @@
     "pilot/capabilities.py": "3a77e2f83ff4f876ce2aebfbb1cd3c1cfa6f07c079467e65761b0ffb58b1a22c",
     "pilot/capstone.py": "1b34be26a5704ebef57370223224662d1e4cc8aa1d6d45602dcc663d07dcb7cd",
     "pilot/chapter.py": "786605eca82bc0751b91dfbe5a63901f2e3946928959425af29c812f97718627",
-    "pilot/chapter_features.py": "3a8d94a56d9e50730706cd3a6dab869c0a5ffcd7488a33cf8dac4fed5b25c8cb",
+    "pilot/chapter_features.py": "ea2e7ee601281b85a35e567552e33988c4c447a4f7f1476777dfe6d388eef87f",
     "pilot/cli.py": "52bd76965c7a27cd360c1a723752d9dcb9834ed8b8e264d57e5e0396b35511b4",
     "pilot/core.py": "7f5a650683b6ee40ad48c6daddab574bc2ffd14708f296cbb4a922bb54948201",
     "pilot/corpus.py": "62efb9eee276b84175483e56d1cc6585653f5d77193d5a42f99b7a20d641f915",
@@ -50,6 +50,7 @@
     "pilot/selection.py": "55baec2b0cd7367a6f4641a5b527b775ad02feeb3e463016a41e4c8ff6d4a1df",
     "pilot/store.py": "9577b4ebd45043d25b1fad5197200c10ffcb5dbd3ac4575566fed4bef457dfa1",
     "pilot/study_agent.py": "4a1012046643dae1038dda44d4a84533f041c0a54516047f21f1120d43a9d0c6",
+    "pilot/study_coach.py": "ad496354a8a116be6cf362ca913849b19b3477ca4a1bb97a86f3c33770f8bf01",
     "pilot/supervisor_agent.py": "33abc7d857f1cfdd94a0d834545e034d18b3c00790e9cb95234030fb5255b8e1",
     "pilot/team_client.py": "2f90715836fe073869ef8ffe2eb843457f82db77d7691761f4a1ee5cac9d69c7",
     "pilot/telemetry.py": "6847fb6469980c265c07a248a5791c80b575c552e963ea8831589377a7faa4cb",
@@ -64,11 +65,246 @@
     "scripts/production_deploy.py": "b62f5cb455aaa36e763bb0a9f41dac1b8064798a0efd63a885b33023bb9439f4",
     "scripts/production_login.py": "8d235d8a0b4a2e2fd210aaf2e8da29e0e08c313d989a5298bfc0bc2a64a38b10",
     "scripts/production_migrations.py": "a6bcfb9aaab64f49688eade8ee6707a92151ef90f467f0d609580b943e0c49ca",
-    "scripts/production_operations.py": "423162c61a60c5bfc004360d38950653cc59419cedb06cf7775d5896afdd9d1c",
+    "scripts/production_operations.py": "8e7bd8d07035055c606ed2347130f1f8913fec05295416913a2010832d9ee54d",
     "scripts/production_setup.py": "89a0ece30542936c196958cc31f3aa8c4799fb55ac179c88103dc69ee2ad94f0",
-    "scripts/production_verify.py": "984b8d1b68c73799fd77ef4caea58d023ae4223c5b25da1b53be8f715d012285"
+    "scripts/production_verify.py": "f8fe568e4df5ba1f9fd48378e0a2707fa439984e85d097b6debe8eeccd8f94ca"
   },
   "checks": [
+    {
+      "check": "dependency-readiness",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "real-oidc-maya",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "real-oidc-jamal",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "real-oidc-lee",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "real-oidc-instructor",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "untrusted-ca-rejected",
+      "status": "passed"
+    },
+    {
+      "check": "no-token",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "legacy-token-rejected",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "shared-history-not-exposed",
+      "status": "passed",
+      "http_status": 404
+    },
+    {
+      "check": "migration-secret-not-mounted-in-runtime",
+      "status": "passed"
+    },
+    {
+      "check": "authorization-code-pkce",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "create-attempt",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "deny-attempt-jamal",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "deny-attempt-lee",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "request-approval",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "deny-self-approval",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "instructor-approval",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "deny-changed-digest",
+      "status": "passed",
+      "http_status": 409
+    },
+    {
+      "check": "idempotent-apply-0",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "idempotent-apply-1",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "read-revised-attempt",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "deny-learner-evaluation",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "instructor-evaluation",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "honest-release-gate",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "mcp-requires-identity",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "mcp-service-cannot-call-api",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "four-request-two-slot-admission",
+      "status": "passed"
+    },
+    {
+      "check": "deny-coaching-nonterminal-pack",
+      "status": "passed",
+      "http_status": 409
+    },
+    {
+      "check": "deny-cross-tenant-job",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "cancel-admitted-job",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "workflow-cancellation-terminal",
+      "status": "passed"
+    },
+    {
+      "check": "deny-coaching-nonterminal-pack",
+      "status": "passed",
+      "http_status": 409
+    },
+    {
+      "check": "deny-cross-tenant-job",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "cancel-admitted-job",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "workflow-cancellation-terminal",
+      "status": "passed"
+    },
+    {
+      "check": "start-coaching-pack",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "langchain-langgraph-coaching-lesson",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "langchain-langgraph-coaching-subnet",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "langchain-langgraph-coaching-practice",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "deny-coaching-scope-jamal",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "deny-coaching-scope-lee",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "deny-coaching-missing-bearer",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "deny-coaching-grade-field",
+      "status": "passed",
+      "http_status": 422
+    },
+    {
+      "check": "revocation-effective-online",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "expired-access-token-rejected",
+      "status": "passed",
+      "http_status": 401
+    },
+    {
+      "check": "identity-outage-fails-closed",
+      "status": "passed",
+      "http_status": 503
+    },
+    {
+      "check": "identity-outage-not-ready",
+      "status": "passed",
+      "http_status": 503
+    },
+    {
+      "check": "identity-restored-ready",
+      "status": "passed",
+      "http_status": 200
+    },
     {
       "check": "release-one-has-no-checkpoint",
       "status": "passed",
@@ -110,6 +346,11 @@
       "http_status": 200
     },
     {
+      "check": "verified-coaching-after-recovery",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
       "check": "grade-after-recovery",
       "status": "passed",
       "http_status": 200
@@ -123,17 +364,17 @@
   "releases": [
     {
       "release": 1,
-      "source_sha256": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114",
-      "image_id": "sha256:912a69c5902a6f524d938312a62bc74a41105ef54d9097d1920a88f024d763f4",
-      "image_tag": "aiaprod-9ec20aa0:source-092e0f4eb35e-release-1",
-      "build_id": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114:release-1"
+      "source_sha256": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c",
+      "image_id": "sha256:02ff1cc0093e387a355d54b08b3e612dea04dcd8c219555aea00d14936b18204",
+      "image_tag": "aiaprod-e39d9a54:source-ec65c0f79d2b-release-1",
+      "build_id": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c:release-1"
     },
     {
       "release": 2,
-      "source_sha256": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114",
-      "image_id": "sha256:a91675b2db842f1758f15cf933b525565a31819b58d0711f4b5a441eb9c48d27",
-      "image_tag": "aiaprod-9ec20aa0:source-092e0f4eb35e-release-2",
-      "build_id": "092e0f4eb35ed95650f48a1a5f11e38c60a699569c10e1e66084b96ece626114:release-2"
+      "source_sha256": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c",
+      "image_id": "sha256:0f78ac70c7db8c3dc84391c4bd0c13e9ad0c39bbc33565605a68def3f142f49f",
+      "image_tag": "aiaprod-e39d9a54:source-ec65c0f79d2b-release-2",
+      "build_id": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c:release-2"
     }
   ],
   "rollback_exact_image": true,
@@ -141,8 +382,8 @@
   "databases": {
     "coach": {
       "public.coach_jobs": {
-        "sha256": "ffcebc69939fde26f8eac2b05ae6ea19db1b54b13cbc4438c294b5f120646618",
-        "rows": 5
+        "sha256": "571fa075583f41c97b795d03de5b8d7a409eddc944eec105c83e48e255f76bf5",
+        "rows": 6
       },
       "public.comparisons": {
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -157,15 +398,15 @@
         "rows": 7
       },
       "public.durable_job_commands": {
-        "sha256": "f8e2cd4f93a92debe7102edb90021ed35553e9d0719c38501790ed4f5483a8de",
-        "rows": 5
+        "sha256": "2b5a9076e31ce5f8b9a91cd9a212844fa512d73a450e288b18babccd707ce77d",
+        "rows": 6
       },
       "public.evaluation_runs": {
-        "sha256": "9e9babfa884e94e1bdbbdb3d9f48ad9f847e87b5f10f5cdd129f1d2e879824a7",
+        "sha256": "eba488d434482369d560d4153eff2cae2ef03ac92e8c4e06180426bb70f1941c",
         "rows": 1
       },
       "public.grade_approvals": {
-        "sha256": "f27e3da8ed125f66613fe509062daf012448d007374efe1f2164be2624ca702d",
+        "sha256": "7b351d22efed804b103dec1be82f12c73524c7342ebb699f1c81d0f15a0b8849",
         "rows": 1
       },
       "public.issued_principals": {
@@ -173,15 +414,15 @@
         "rows": 0
       },
       "public.operation_slots": {
-        "sha256": "2083fb2352764c935882ae4d3136ebace20b64ec12b00666f62057726f3d2bda",
+        "sha256": "fd12ca5cfe497fba7945cf69a005fa4e6486b93e7cd3af01fdcbda8304492ad0",
         "rows": 2
       },
       "public.operation_spans": {
-        "sha256": "1e0b24b409769ab002239ba203c7c7d3456e1422ba4f2003f24a23e3b4263edf",
-        "rows": 5
+        "sha256": "d7cd8e9919916f94b60dc1931850d249d552be2546b1e57300dfbd58ad1749fa",
+        "rows": 31
       },
       "public.production_checkpoints": {
-        "sha256": "85dae0d4f4cff58fe091d37a08daeb2e3889fde598e1c9eaff94ba05bde3bd97",
+        "sha256": "9816f319b1de9ef4c43112516ae5158cfb20c72c83250976f3359a508300fe21",
         "rows": 1
       },
       "public.production_migrations": {
@@ -193,12 +434,12 @@
         "rows": 0
       },
       "public.scoped_practice": {
-        "sha256": "040b6ad852256ad8790ec84bf5564d0884273b7486c95bfd48250d7e5738f846",
+        "sha256": "d3e9d2bf94bd761d7f6950ebdc1aef42b87cccf2c37513b6cb29589f6604468f",
         "rows": 1
       },
       "public.security_audit": {
-        "sha256": "a5f13ce10d9c3a7480e0a9e7948aff580174ef524b851c4ca0016b897c45b8fd",
-        "rows": 11
+        "sha256": "11e320378eb788438403b2ee9d588650bd42f2a5dc63a67b72b773505132e1c0",
+        "rows": 14
       },
       "__sequences__": {
         "sha256": "abcd999fa9de580e255ff5c317593688dd0477c5d18e0739f6fe3c11b245a29f"
@@ -218,19 +459,19 @@
         "rows": 0
       },
       "public.authentication_execution": {
-        "sha256": "7f320ca16753c49c9605969c1e1fb66ed9c90c0c886dd80c413f6d28d6eb9d00",
+        "sha256": "40cde30800092bab1ba6f71d1eb31be7bb547428345c7e3e15d7c4022636a62e",
         "rows": 105
       },
       "public.authentication_flow": {
-        "sha256": "34b717e748ea8f41d9dc2225e1dab3c09afa1d3751379098561615b267532342",
+        "sha256": "2e8dc83cf8d532fc84d3311245e7c3b7b7eefcc752043afdb8ec2e5eaf9884fc",
         "rows": 39
       },
       "public.authenticator_config": {
-        "sha256": "fec80884b09b813669984540be19225a2dc778aafc21f6c9ce8fd5d59407b39c",
+        "sha256": "ab4b01cf6908dfd64a760d84672a2190465284e27d3a08f4bdac2fa4e8a702ab",
         "rows": 8
       },
       "public.authenticator_config_entry": {
-        "sha256": "1e4e3f3d9c17fea71bd9b5b9bc5f623f5f156d3eaa12f222b3ed75f50d2af2ba",
+        "sha256": "c8ace7cc6f9351eebfdb413353c4e5112720dec1bda16d990fdf59d4521a5120",
         "rows": 8
       },
       "public.broker_link": {
@@ -238,11 +479,11 @@
         "rows": 0
       },
       "public.client": {
-        "sha256": "98855628cfbcd979deda1afa886bfa3ff9597c9f98fa54254e9ad94dbc426dcb",
+        "sha256": "96e20b3452a2f476ac4609ce11df6cae8e6850ea948c34e2607e694b558ddd7f",
         "rows": 17
       },
       "public.client_attributes": {
-        "sha256": "fcec68605322bcc79c23eeb6e4041aa142bf92f2b585cf94fb123a83176e216a",
+        "sha256": "694ef8296bf82b96f8f334d1ad82c15dbfe65366b02941fdba9ebce637073945",
         "rows": 19
       },
       "public.client_auth_flow_bindings": {
@@ -258,19 +499,19 @@
         "rows": 0
       },
       "public.client_scope": {
-        "sha256": "963fa81a8fbb4a65b80950126b56acbfef550167b5350c2e121d4fc576822944",
+        "sha256": "74f474c717b50ec8195fb9538d7fb979897b00c0afb56a97eefba1d4a866ad34",
         "rows": 30
       },
       "public.client_scope_attributes": {
-        "sha256": "c0eac089f9a49de09c12e294ce0be8e230a7e5d8815ed24f32d393d47c03c7ea",
+        "sha256": "0f6473fb4d67f361c90eac5dd53d581e182c213cee2fb9e2a19ec8b5e16c9467",
         "rows": 66
       },
       "public.client_scope_client": {
-        "sha256": "7afa7a4c402ee5ca50a0d88584ef893728103597830a257f036314deb2f8259e",
+        "sha256": "8074565d3da162a8741e4b9175312745ed5248a3947ae63c7b2929c5bcc9b9f1",
         "rows": 176
       },
       "public.client_scope_role_mapping": {
-        "sha256": "b3df48a238e80f9a4cbffd86c9867f73f8a5ab385c4bfbc276095fd012c735a9",
+        "sha256": "3c150874b87b5fe8bc095a5316b65010069fb761f45a979b5a0af1336a6485f0",
         "rows": 2
       },
       "public.cluster_event": {
@@ -278,23 +519,23 @@
         "rows": 0
       },
       "public.component": {
-        "sha256": "682badf3662ebd06be773156e9f1eaef3622f1e470ddb474f1b6de8444d20fc9",
+        "sha256": "363ed72bf35d3ea42ec33b7f728d851a59eeee5c86e48f605772cc908df0f884",
         "rows": 29
       },
       "public.component_config": {
-        "sha256": "56a40bcd99b9bda07cb20f47bb83cb16b58aadb29628121bb7da82061ce156a9",
+        "sha256": "3cd6fe405326f05131ad0af8f3e1cfc6706eb056817fe48bbfe355ce472dac62",
         "rows": 75
       },
       "public.composite_role": {
-        "sha256": "97caf98f0cb3cd4afb50218f8d6fc402706245e809d8d48568872f9d61cd0576",
+        "sha256": "7e10167049967e8123d41bce2e100d9cd4b903f533c8819f5e4d6aad0920fb3b",
         "rows": 88
       },
       "public.credential": {
-        "sha256": "c2f0bd70faf9f71298f610b3df8d05a6ef6387fae49015fc4e7c3fedcd02b3e4",
+        "sha256": "c78a976a8af768dcaf0b9b53d22476416d7505135f13d85dc7ce01d98e3a9ed2",
         "rows": 4
       },
       "public.databasechangelog": {
-        "sha256": "6ba6bee4fb533d29d879d05c90fdc04636946afda8a75036f2106afc0e9f9173",
+        "sha256": "01583f3e12c730fc304289b72ba33a63ec5e203cd12a1a8b81d8c1dd59570134",
         "rows": 237
       },
       "public.databasechangeloglock": {
@@ -302,7 +543,7 @@
         "rows": 2
       },
       "public.default_client_scope": {
-        "sha256": "b1a9e872cfc1a5f7f4d739b32f37e6bc6c1a348f0491abf34d16531ae68e947b",
+        "sha256": "395af7d5bbf9b257aca1dfc5f44962989bb6a0d37224d5e374fa45ab48bd9012",
         "rows": 28
       },
       "public.event_entity": {
@@ -382,7 +623,7 @@
         "rows": 0
       },
       "public.jgroups_ping": {
-        "sha256": "de7b2f6742e6a63af0f87e16ff82e63dd09f4ffa746783306bda9fcf1084404a",
+        "sha256": "e5408662105ef06fb5b4d57077b22698cbe255f730d40e4ce992ea01ff1d7a3b",
         "rows": 2
       },
       "public.keycloak_group": {
@@ -390,7 +631,7 @@
         "rows": 0
       },
       "public.keycloak_role": {
-        "sha256": "494eac26b9648a041e7eb543956a96c7cce381702259b3cc151f32ea7dbd42c9",
+        "sha256": "a7e4e6ef90b584cdf764745b6d241110d8a463c06d1b9e70fc73611d8d09724c",
         "rows": 90
       },
       "public.login_failure": {
@@ -398,16 +639,16 @@
         "rows": 0
       },
       "public.migration_model": {
-        "sha256": "e8034c3a7006a5ac623eac0a2c3a5e1ffd9c29ec31e4688d221be9c7183dabd0",
+        "sha256": "cc7333bca9b04c74d04aa990365d81777762d9663ae3bc88baf13920f41054fd",
         "rows": 1
       },
       "public.offline_client_session": {
-        "sha256": "17134c4e95e5d5de7baef9cad349257ba831a7fc5a91890355fe7fb0e61f9586",
-        "rows": 8
+        "sha256": "791676b8f5b2a172aa0504457a9247e02e917b7ed975fdc898cc2d4d9f43bf16",
+        "rows": 11
       },
       "public.offline_user_session": {
-        "sha256": "495ef9b2e44231d1164c576e48daa501169858eab8df18cd8bd93626007abbd2",
-        "rows": 8
+        "sha256": "376ff007a42aae5c6f82ad6430f686b61731318b3bfcba129bd7db3d4eed4596",
+        "rows": 11
       },
       "public.org": {
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
@@ -434,19 +675,19 @@
         "rows": 0
       },
       "public.protocol_mapper": {
-        "sha256": "ab23de82b61fcf94a49f0c29b45ce57d58753221e0ff1bec7aca1d2b5b9d87b6",
+        "sha256": "f5ddd7931042b9b0138700371cd2cc871ae9f4fdf8161105c793620e46ce24bf",
         "rows": 86
       },
       "public.protocol_mapper_config": {
-        "sha256": "fafecb29bcdd42d533bed467748bf40d911cbfa0d289bb338de09a7c25a2cd7e",
+        "sha256": "f597d5ed7e2779ec125f2f69aae87bd2467b759b316c38cf6a9addc0bd65b02b",
         "rows": 464
       },
       "public.realm": {
-        "sha256": "2e0b6342718fccc3c2db5bd06bf5837f96956342393add40dea556588f028cd3",
+        "sha256": "364e7d320d7b3d8f282d050da69e6b853dd13c80a2ab271e00cac88b4cd88c73",
         "rows": 2
       },
       "public.realm_attribute": {
-        "sha256": "46293480167d646d1d436d92fc5d4fcc3f19234a3b3ab4446c882393c96a1b85",
+        "sha256": "7adb10572d86ac73987f990b63302a51ccf87133e98e3ecc24bc8546e3977911",
         "rows": 76
       },
       "public.realm_default_groups": {
@@ -458,7 +699,7 @@
         "rows": 0
       },
       "public.realm_events_listeners": {
-        "sha256": "8d324613f0cf7ee763cc45be485b582ab4e0f06a00315e458577049122f4f6f5",
+        "sha256": "fae20425790e1faa906734b4a94aa68816bdde99823fd1da8f9ec25ebea23d94",
         "rows": 2
       },
       "public.realm_localizations": {
@@ -466,7 +707,7 @@
         "rows": 0
       },
       "public.realm_required_credential": {
-        "sha256": "7e708f33e4a998bb107dab0c47d66cb3db0778ae8278e8dbab3457e9a188ab3a",
+        "sha256": "a6177ea7c6ed7ad9dd21f1435233ca83869b666e92c28468884fee83e3be0c1f",
         "rows": 2
       },
       "public.realm_smtp_config": {
@@ -478,7 +719,7 @@
         "rows": 0
       },
       "public.redirect_uris": {
-        "sha256": "544c1676f27edf86690582da452cab519a5efd97b896d5ddd26babf496043f94",
+        "sha256": "08a334a69030451fc51c09977c6145f5afaeab8d902d2d76ceb3887295880c1e",
         "rows": 7
       },
       "public.required_action_config": {
@@ -486,7 +727,7 @@
         "rows": 0
       },
       "public.required_action_provider": {
-        "sha256": "e5d409aaafcb613940fd658b941ee51538b444e92081bd67fc93b39d6a21b9d2",
+        "sha256": "ace21b29d20cf2ca925853ae70238eefbdad0c779222e53fecb82807505d384d",
         "rows": 28
       },
       "public.resource_attribute": {
@@ -538,7 +779,7 @@
         "rows": 0
       },
       "public.scope_mapping": {
-        "sha256": "331f83f57545eb2d3af9ecd232a8a8d249f2922490fc28953a8506640d5e82cb",
+        "sha256": "718ffb44e85a9d1039b2de433ca93862fbeb0064f5649dfecb39f4c6c88401ab",
         "rows": 4
       },
       "public.scope_policy": {
@@ -546,7 +787,7 @@
         "rows": 0
       },
       "public.server_config": {
-        "sha256": "ee36883119633f31085a1efbea0882ed77cfff79caa45ac147263fd5dcbdcf5b",
+        "sha256": "fbe9e8ba76881b47d677e88cca31401bdcdf21e09d30528c3bb4f574d3accaba",
         "rows": 2
       },
       "public.single_use_object": {
@@ -554,7 +795,7 @@
         "rows": 0
       },
       "public.user_attribute": {
-        "sha256": "96ae54a3cc91012139c1ddf89beb33f39da5b30ca000cc5d56373f646f0c2558",
+        "sha256": "6633e99ffe3e5fd3989ae039396db098a6b5af3df2ba0db83e0936c9d8ba5d26",
         "rows": 10
       },
       "public.user_consent": {
@@ -566,7 +807,7 @@
         "rows": 0
       },
       "public.user_entity": {
-        "sha256": "50f9afc90fd9869cb09808830875e930940fe4da7d6132ddf5f7e3552108c08a",
+        "sha256": "b75de6bd7ab44baac4b5417d13f1ab5a0ca7254b95af62c4ca43a5f03c33cc72",
         "rows": 5
       },
       "public.user_federation_config": {
@@ -602,7 +843,7 @@
         "rows": 0
       },
       "public.web_origins": {
-        "sha256": "9c9f5b97949eb8e93fa8b13eab464a8c35619f997a779c237b1668976ef5ed6b",
+        "sha256": "b71b0d7794176be24c1c9b94f98b42148b7e19adb21178bac9404ea00f6c3399",
         "rows": 3
       },
       "public.workflow_state": {
@@ -631,7 +872,7 @@
         "rows": 0
       },
       "public.cluster_membership": {
-        "sha256": "c5e20d90dec386238a466fccaee2a89369c86e4386bdb78d1b8962caba263f2a",
+        "sha256": "3bed5f4d95cc54a28853c5119c36064f6afc05b929084ca35f08e3b9b52488b5",
         "rows": 4
       },
       "public.cluster_metadata": {
@@ -639,39 +880,39 @@
         "rows": 0
       },
       "public.cluster_metadata_info": {
-        "sha256": "e82e6edc3d817ec23359197bc79fc7c043c5c21795d7032a5c7054e12d2b3e3c",
+        "sha256": "298a6f69e7b6a1879fea507f9dd9b384fe6e58a90327a55a3be8066487e6f039",
         "rows": 1
       },
       "public.current_executions": {
-        "sha256": "8ebf337a890a0420eaf14dd355bc26efc5cda0437d7019968b3f4def17b636c0",
-        "rows": 5
+        "sha256": "1f944f37997a69263e83474cc00a747944fbca606be22b2b2b3909031cdb8101",
+        "rows": 6
       },
       "public.executions": {
-        "sha256": "7044d9626c5bf9f79fe338a7983782adb6cdb621fc2794a2865c4c93fb0de7ea",
-        "rows": 5
+        "sha256": "e1415f0defd12f9d386449817b67c62307e699e42458475b6652bf2e3eb77868",
+        "rows": 6
       },
       "public.history_immediate_tasks": {
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "rows": 0
       },
       "public.history_node": {
-        "sha256": "06a39277db7754bf58a8382a426c9ee6779a1b0409cb48013ea81530d11a98de",
-        "rows": 17
+        "sha256": "e12a8a80808190d72ddc9fbc46a58a319fd599651486163e5ee7adfd5f1d78dd",
+        "rows": 29
       },
       "public.history_scheduled_tasks": {
         "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
         "rows": 0
       },
       "public.history_tree": {
-        "sha256": "9254daa60e56423f8498644dcd0523061c4a1fb8e7c7402dd36b49d1abf37c4b",
-        "rows": 5
+        "sha256": "04981419629c15cbadb4d07dbf582fd08e58324169709277a82f9abf8b87ab2f",
+        "rows": 6
       },
       "public.namespace_metadata": {
         "sha256": "e5810ba51370cb69dbeadcb844bf0d4701b4cf72cc85b571fa9c8b576f6be566",
         "rows": 1
       },
       "public.namespaces": {
-        "sha256": "b1b99f991970775c0b88130b65ff76ec9b1cdbeb55426590d2e35fed833e7ee6",
+        "sha256": "9927ff84f06be325d5150fec1168c9a2f71c95653926e4b65b2bfc33d18c7655",
         "rows": 2
       },
       "public.nexus_endpoints": {
@@ -711,15 +952,15 @@
         "rows": 0
       },
       "public.schema_update_history": {
-        "sha256": "e2292cbd7718a86c2d1b4c864a5dd3748a9d2b65b69f82814ab53fa85f1a6871",
+        "sha256": "498791b0ed1f0f71e6eac13df81e80374cb17c373d7714ec8ab11ff421bf5828",
         "rows": 16
       },
       "public.schema_version": {
-        "sha256": "b451e9c35243f5a3596221ac365a9e37c81ef0aee961e94a737d8767858f4378",
+        "sha256": "d5521168edda17adb4a0e9ea03c7b52ac7ce8bce800deb0f440b66d282ab2499",
         "rows": 1
       },
       "public.shards": {
-        "sha256": "2647df87bb66d9f8228cfeeb6b26325d2d064ec87eba965038256211bce061c8",
+        "sha256": "753908dfd33646677e5b1d1299f26d256284e0fa65e1e2e19d98508e24f8e9e9",
         "rows": 4
       },
       "public.signal_info_maps": {
@@ -735,7 +976,7 @@
         "rows": 0
       },
       "public.task_queues": {
-        "sha256": "f732ac5f17bd46296e7f98534892dcb47f872050f3685e80ff467c4a57e3f963",
+        "sha256": "3c9fbf35e398c84c6c89464b60bd51baf5d904c414c25c3a0b2af1a6d00a3817",
         "rows": 67
       },
       "public.tasks": {
@@ -743,19 +984,19 @@
         "rows": 0
       },
       "public.timer_info_maps": {
-        "sha256": "47c68c52cc1f500eafa04da20349f334c152d02d9c111bcdb5fae417c992a724",
+        "sha256": "67072a612b21b74c84151540604f8a15e5577b840f020015e6016131773eb2e2",
         "rows": 1
       },
       "public.timer_tasks": {
-        "sha256": "5e3dae6f7094f3333dca648e3d128fbce667c7c3b5d8349d63f70f8c8a3bf18f",
-        "rows": 10
+        "sha256": "19ae5f303ff22e2678cd4cf2e3c76fdb0823aba9fd4160786d5f9fff38e0493b",
+        "rows": 12
       },
       "public.transfer_tasks": {
-        "sha256": "a8c0f14e65a20da3f8b0637314a055273ea259ed54372c3be35a0219e2928c70",
+        "sha256": "2e10c3a33a103dc8ad458c4d045d3d6d541c2670ff8ab6bf98a0cbcd563fa567",
         "rows": 1
       },
       "public.visibility_tasks": {
-        "sha256": "24881b971a7c866d254d63e1075913c8e420e55f18640bdef15b2f49c94bcb99",
+        "sha256": "014ab7f4c7188a68abbc0e4c8cd07f6a49239adbde76442fa8b95f32a0bc58cb",
         "rows": 2
       },
       "__sequences__": {
@@ -764,15 +1005,15 @@
     },
     "temporal_visibility": {
       "public.executions_visibility": {
-        "sha256": "3b01966ff66fd92c7e120c0a3669d2b723f53fdfb613de2eb457f852e53f24eb",
-        "rows": 5
+        "sha256": "007ac8783a0328b704388dad4f3ce8401839fa1f5347cfa3571dcc29b9a472e4",
+        "rows": 6
       },
       "public.schema_update_history": {
-        "sha256": "b79ce3465e04be722ffaf628e8f11597c1fed6f3c80a3421b06f5ca41698a14e",
+        "sha256": "75c4c4996ea90af9bafb3d3219abbd117052a0b452e767aa267defec5afad36a",
         "rows": 9
       },
       "public.schema_version": {
-        "sha256": "9880abc8184dcf10a6c9ab6a2f58de1b34551b5fa58e817f1d1d7e3028705724",
+        "sha256": "cff6d65115a21ca7cf1684c98c3c89cbb1eeb4603843ba322edcaebc4c17ec0f",
         "rows": 1
       },
       "__sequences__": {
@@ -782,7 +1023,7 @@
   },
   "table_fingerprints_equal_before_writers": true,
   "local_snapshot_loss_rows": 0,
-  "quiesced_recovery_seconds": 95.727,
+  "quiesced_recovery_seconds": 85.835,
   "quiesced_recovery_target_seconds": 300,
   "workflow_id_preserved": true,
   "workflow_history_prefix_preserved": true,

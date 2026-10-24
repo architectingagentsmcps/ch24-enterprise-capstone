@@ -1,0 +1,128 @@
+{
+  "status": "passed",
+  "recorded_at": "2026-10-24T00:25:07.595333+00:00",
+  "method": "AI-simulated personas; author-executed real learning-profile HTTP/browser and isolated OIDC recovery checks. No recruited human participants.",
+  "runtime_source_sha256": "ec65c0f79d2b4d0e957e88e07c15627b61b1314295afee15a3418797f57daf2c",
+  "checks": [
+    {
+      "check": "isolated-learning-api-ready",
+      "status": "passed"
+    },
+    {
+      "check": "real-learning-brief-lesson",
+      "status": "passed",
+      "graph_path": [
+        "prepare",
+        "lesson",
+        "verify"
+      ]
+    },
+    {
+      "check": "real-learning-brief-subnet",
+      "status": "passed",
+      "graph_path": [
+        "prepare",
+        "subnet",
+        "verify"
+      ]
+    },
+    {
+      "check": "real-learning-brief-practice",
+      "status": "passed",
+      "graph_path": [
+        "prepare",
+        "practice",
+        "verify"
+      ]
+    },
+    {
+      "check": "real-learning-coaching-scope-PEER_BLUE",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "real-learning-coaching-scope-LEARNER_GREEN",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "real-learning-coaching-scope-SERVICE_BLUE",
+      "status": "passed",
+      "http_status": 403
+    },
+    {
+      "check": "real-learning-coaching-scope-INSTRUCTOR_BLUE",
+      "status": "passed",
+      "http_status": 200
+    },
+    {
+      "check": "actual-browser-focus-provenance-download-clearing-mobile",
+      "status": "passed"
+    },
+    {
+      "check": "capstone-unit-regression-132-passed-4-skipped",
+      "status": "passed"
+    },
+    {
+      "check": "langchain-langgraph-coaching-lesson",
+      "status": "passed"
+    },
+    {
+      "check": "langchain-langgraph-coaching-subnet",
+      "status": "passed"
+    },
+    {
+      "check": "langchain-langgraph-coaching-practice",
+      "status": "passed"
+    },
+    {
+      "check": "verified-coaching-after-recovery",
+      "status": "passed"
+    }
+  ],
+  "personas": [
+    {
+      "persona": "Maya, novice learner",
+      "result": "Three live coaching branches; visible next step, evidence/download, mobile without overflow."
+    },
+    {
+      "persona": "Jamal, returning peer",
+      "result": "403 for Maya's brief; same-tenant membership does not grant peer scope."
+    },
+    {
+      "persona": "Lee, another-tenant learner",
+      "result": "403 for Maya's brief; browser identity switch clears prior answer."
+    },
+    {
+      "persona": "Blue instructor",
+      "result": "Same-tenant brief read allowed; separate approval and single grade revision retained."
+    }
+  ],
+  "baseline": "Pre-change source inspection at 01453d871406f5edba82caa740081e640dbe7fc5; see framework-coach-learner-baseline.md. Historical reports were preserved.",
+  "source_files": {
+    "requirements.txt": "7e7426f8ba857e276dbd6bcbcd13e0fca8cab612f6e9efb63fdee8f34f5cfdf7",
+    "requirements.lock": "a6c89dcb53c82d07b65e51e9bf5ca891595a13b7a6c35c698d227613c9ae82b9",
+    "chapter.json": "f8ff1f65f63d3ec22462b9b735bfe5a5eadb7c803a047dc7c9c47d3716a8abac",
+    "pilot/study_coach.py": "ad496354a8a116be6cf362ca913849b19b3477ca4a1bb97a86f3c33770f8bf01",
+    "pilot/api.py": "d5ec577f1af426affb7e7dc66020b080af0355a8fff6c42ba65c47d27df16b91",
+    "pilot/chapter_features.py": "ea2e7ee601281b85a35e567552e33988c4c447a4f7f1476777dfe6d388eef87f",
+    "tests/test_study_coach.py": "54aa39befc65c7e675aa18c9da26b78fcd2d4874620d0055a597c63a981bbbf0",
+    "frontend/src/seventh-lab.tsx": "3d90993fa8f6c8f3d481cd7eaded9959908e27261d0d814d15cdcdefed162575",
+    "frontend/tests/browser.mjs": "f8b924cb6c3bb0df1f72706020f57ebb0cda6f5b89864e55120523f66deb35a9",
+    "frontend/package-lock.json": "437a1b43892aec7b9c98bc6c3ac2e049e9ae72b97289af536174a825ce9f445a",
+    "docs/study-coach.md": "7e8a6d4b55f6d8ac8878bda902e5b6e88af5275c83f126baf5ad079bfd5c32b5",
+    "docs/seventh-api.md": "95b6734c3b9d3a509280cfc4aab161a4225ed4c3ac836cabfcdbaaedaa4686d7",
+    "docs/seventh-workshop.md": "743ee7602cbb2be84677b639fae0a8934404f09d98727c63fd535b17be686688",
+    "docs/seventh-traceability.md": "8e38b200771fc1e4e52183b5d9191ebb47a8c5d11c4209c5bf739a5811163b26",
+    "docs/evidence/framework-coach-learner-baseline.md": "b5371f4462327c97b8f956f6ad19d63ab0e3d212f4e88eab4bef1bb03a669906",
+    "docs/evidence/browser.json": "18ed60f651dc5ffa8910c758bb0a4e57d44b27deb1f31e2f82ecea5cedccedb0",
+    "docs/evidence/chapter-runtime.json": "88ab153aa02a97b896e5af14ba9f4a9ea9ca5e2fbcba608669fc9c3a08b14072",
+    "docs/evidence/production-path-current.json": "ee365dad38491db499c6fa6d35ff9d16935bfcc2495779d41120a9ecf8595fd0",
+    "docs/evidence/production-operations-current.json": "be4a121dcfbc174a72c5467c4b117d1e86545b1d4542705baf553c70e9ec08ab"
+  },
+  "limitations": [
+    "No independent human comprehension or completion trial.",
+    "No paid provider, embeddings, autonomous chat or live-model quality claim.",
+    "No cloud rollout, sustained-load or production sign-off."
+  ]
+}
